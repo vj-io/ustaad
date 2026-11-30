@@ -147,5 +147,7 @@
   "capture.task_name": "Task name",
   "capture.task_name_ph": "e.g. Micrometer reading",
   "capture.narration_draft": "Narration draft — edit before approving",
-  "capture.open_editor": "Open in SOP editor"
+  "capture.open_editor": "Open in SOP editor",
+  "nav.demo": "Judge Mode",
+  "landing.cta_demo": "Judge Mode: 2-minute guided story"
 }

@@ -6,6 +6,7 @@ import type { Role } from "@/lib/schemas";
 
 const ROLES: Role[] = ["master", "trainee", "supervisor", "cluster_officer"];
 const NAV = [
+  ["/demo", "nav.demo"],
   ["/judge", "nav.judge"],
   ["/capture", "nav.capture"],
   ["/sop", "nav.sops"],
