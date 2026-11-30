@@ -107,5 +107,11 @@
   "eval.run.script": "Run 1: narration scripts (tests the matcher logic)",
   "eval.run.whisper-small": "Run 2: whisper-small speech-to-text (real STT)",
   "judge.live_title": "Or record live (webcam + mic, 30 s)",
-  "judge.no_camera": "No camera/mic permission — use the fallback clip"
+  "judge.no_camera": "No camera/mic permission — use the fallback clip",
+  "verdict.heard": "Heard",
+  "step.critical": "Critical",
+  "evidence.heard": "Heard at {from}–{to} s:",
+  "evidence.heard_late": "Heard after a later step, at {from}–{to} s:",
+  "evidence.skipped": "Not heard; a later step was heard at {at} s",
+  "evidence.not_heard": "Not heard, and no later step was heard"
 }

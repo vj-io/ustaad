@@ -29,6 +29,11 @@ function root(): string {
   return process.env.STORE_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), ".data");
 }
 
+/** Rows written by the first deploy hold a JSON string inside jsonb (double-encoded); decode those too. */
+function decode<T>(v: unknown): T {
+  return (typeof v === "string" ? JSON.parse(v) : v) as T;
+}
+
 function checkKey(key: string) {
   if (!KEY.test(key) || key.includes("..")) throw new Error(`bad store key: ${key}`);
 }
@@ -39,7 +44,7 @@ export async function putOnce(key: string, value: unknown): Promise<void> {
   if (storageKind() === "postgres") {
     const { sql, ready } = pg();
     await ready;
-    const res = await sql`INSERT INTO records (key, value) VALUES (${key}, ${body}::jsonb) ON CONFLICT (key) DO NOTHING`;
+    const res = await sql`INSERT INTO records (key, value) VALUES (${key}, ${sql.json(JSON.parse(body) as postgres.JSONValue)}) ON CONFLICT (key) DO NOTHING`;
     if (res.count === 0) throw new StoreConflict(key);
     return;
   }
@@ -58,8 +63,8 @@ export async function getJson<T>(key: string): Promise<T | null> {
   if (storageKind() === "postgres") {
     const { sql, ready } = pg();
     await ready;
-    const rows = await sql<{ value: T }[]>`SELECT value FROM records WHERE key = ${key}`;
-    return rows[0]?.value ?? null;
+    const rows = await sql<{ value: unknown }[]>`SELECT value FROM records WHERE key = ${key}`;
+    return rows[0] ? decode<T>(rows[0].value) : null;
   }
   try {
     return JSON.parse(await fs.readFile(path.join(/*turbopackIgnore: true*/ root(), `${key}.json`), "utf8")) as T;
@@ -100,8 +105,8 @@ export async function listJson<T>(prefix: string): Promise<T[]> {
   if (storageKind() === "postgres") {
     const { sql, ready } = pg();
     await ready;
-    const rows = await sql<{ value: T }[]>`SELECT value FROM records WHERE starts_with(key, ${prefix}) ORDER BY key`;
-    return rows.map((r) => r.value);
+    const rows = await sql<{ value: unknown }[]>`SELECT value FROM records WHERE starts_with(key, ${prefix}) ORDER BY key`;
+    return rows.map((r) => decode<T>(r.value));
   }
   const keys = await listKeys(prefix);
   const values = await Promise.all(keys.map((k) => getJson<T>(k)));

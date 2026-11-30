@@ -107,5 +107,11 @@
   "eval.run.script": "रन 1: नैरेशन स्क्रिप्ट (मैचर लॉजिक की जाँच)",
   "eval.run.whisper-small": "रन 2: whisper-small स्पीच-टू-टेक्स्ट (असली STT)",
   "judge.live_title": "या लाइव रिकॉर्ड करें (वेबकैम + माइक, 30 सेकंड)",
-  "judge.no_camera": "कैमरा/माइक की अनुमति नहीं मिली — फ़ॉलबैक क्लिप चलाएँ"
+  "judge.no_camera": "कैमरा/माइक की अनुमति नहीं मिली — फ़ॉलबैक क्लिप चलाएँ",
+  "verdict.heard": "सुना",
+  "step.critical": "क्रिटिकल",
+  "evidence.heard": "सुना गया {from}–{to} s पर:",
+  "evidence.heard_late": "बाद वाले चरण के बाद सुना गया, {from}–{to} s पर:",
+  "evidence.skipped": "नहीं सुना; बाद वाला चरण {at} s पर सुना गया",
+  "evidence.not_heard": "नहीं सुना, और उसके बाद का कोई चरण भी नहीं सुना"
 }

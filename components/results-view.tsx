@@ -65,16 +65,16 @@ export function ResultsView({ a, steps, big = false }: { a: Assessment; steps: S
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-mono font-bold">{i + 1}.</span>
                 <span className="font-semibold">{step ? (lang === "hi" ? step.title_hi : step.title_en) : r.step_id}</span>
-                {step?.safety_critical && <span className="chip !bg-skipped !text-white !border-skipped">⚠ safety</span>}
+                {step?.safety_critical && <span className="chip !bg-skipped !text-white !border-skipped">⚠ {t("step.critical")}</span>}
                 <span className="ml-auto flex items-center gap-2">
                   <button className="chip" onClick={() => seek(r.t_start)} disabled={r.t_start === null}>
                     {ts(r.t_start)}–{ts(r.t_end)}
                   </button>
-                  <VerdictPill v={r.verdict} />
+                  <VerdictPill v={r.verdict} mode={a.mode} />
                 </span>
               </div>
               <p className="text-sm text-muted">
-                {t("assess.evidence")}: {r.evidence}
+                {t("assess.evidence")}: {a.mode === "narration" ? narrationEvidence(a, i, t) : r.evidence}
               </p>
             </li>
           );
@@ -82,6 +82,18 @@ export function ResultsView({ a, steps, big = false }: { a: Assessment; steps: S
       </ol>
     </section>
   );
+}
+
+/** Localised evidence for the narration check, rebuilt from the stored timestamps and segments. */
+function narrationEvidence(a: Assessment, i: number, t: (k: string, v?: Record<string, string | number>) => string): string {
+  const r = a.results[i];
+  if (r.t_start !== null && r.t_end !== null) {
+    const seg = a.segments.find((s) => s.t_start === r.t_start);
+    const key = r.verdict === "out_of_order" ? "evidence.heard_late" : "evidence.heard";
+    return `${t(key, { from: r.t_start.toFixed(1), to: r.t_end.toFixed(1) })}${seg ? ` “${seg.text.trim().slice(0, 80)}”` : ""}`;
+  }
+  const later = a.results.slice(i + 1).map((x) => x.t_start).filter((x): x is number => x !== null);
+  return later.length ? t("evidence.skipped", { at: Math.min(...later).toFixed(1) }) : t("evidence.not_heard");
 }
 
 /** Hindi/English spoken feedback for skipped and out-of-order steps. */

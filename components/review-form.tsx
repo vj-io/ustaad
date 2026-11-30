@@ -52,7 +52,7 @@ export function ReviewForm({ a, steps, title, review, credentialId, isSupervisor
                 <span className="font-mono">{i + 1}.</span>
                 <span className="font-semibold">{step ? (lang === "hi" ? step.title_hi : step.title_en) : r.step_id}</span>
                 <span className="chip">{ts(r.t_start)}</span>
-                <VerdictPill v={r.verdict} />
+                <VerdictPill v={r.verdict} mode={a.mode} />
                 {human && <span className="chip">→ {t(`verdict.${human.human_verdict}`)} ({human.reason})</span>}
               </div>
               {!review && isSupervisor && (

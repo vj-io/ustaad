@@ -35,9 +35,11 @@ export function verdictBg(v: Verdict) {
   return BG[v];
 }
 
-export function VerdictPill({ v }: { v: Verdict }) {
+/** In narration mode an "observed" step was heard, not seen, so it is labelled "Heard". */
+export function VerdictPill({ v, mode }: { v: Verdict; mode?: ModeKey }) {
   const { t } = useT();
-  return <span className={`${BG[v]} text-white rounded-full px-2 py-0.5 text-sm font-bold`}>{t(`verdict.${v}`)}</span>;
+  const label = v === "observed" && mode === "narration" ? t("verdict.heard") : t(`verdict.${v}`);
+  return <span className={`${BG[v]} text-white rounded-full px-2 py-0.5 text-sm font-bold`}>{label}</span>;
 }
 
 export function ts(sec: number | null) {
