@@ -19,7 +19,7 @@ export function CostBadges({ cost, latency }: { cost: number; latency: number })
   return (
     <span className="flex gap-2">
       <span className="chip">{t("badge.cost")} ₹{cost.toFixed(2)}</span>
-      <span className="chip">{t("badge.latency")} {(latency / 1000).toFixed(1)} s</span>
+      <span className="chip">{t("badge.latency")} {latency < 1000 ? `${Math.round(latency)} ms` : `${(latency / 1000).toFixed(1)} s`}</span>
     </span>
   );
 }
