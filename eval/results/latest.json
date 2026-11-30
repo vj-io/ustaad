@@ -1,224 +1,309 @@
 {
-  "method": "Narration check (keyword match on speech-to-text of synthetic TTS narration); not a video model",
-  "date": "2026-11-30T14:49:04.438Z",
-  "n_clips": 5,
-  "n_steps": 36,
-  "per_step_agreement": 0.5,
-  "critical_skip_recall": 0.5,
-  "cannot_tell_rate": 0.19444444444444445,
-  "confusion": {
-    "observed": {
-      "observed": 16,
-      "skipped": 10,
-      "out_of_order": 0,
-      "cannot_tell": 7
+  "date": "2026-11-30T14:56:20.567Z",
+  "labels": "derived from seed/sops.json trainee_clips[].order",
+  "runs": [
+    {
+      "name": "script",
+      "method": "Narration check on the narrated scripts of the synthetic clips (real audio timings, labels stripped). Tests the matcher logic only.",
+      "n_clips": 5,
+      "n_steps": 36,
+      "per_step_agreement": 1,
+      "critical_skip_recall": 1,
+      "cannot_tell_rate": 0,
+      "confusion": {
+        "observed": {
+          "observed": 33,
+          "skipped": 0,
+          "out_of_order": 0,
+          "cannot_tell": 0
+        },
+        "skipped": {
+          "observed": 0,
+          "skipped": 2,
+          "out_of_order": 0,
+          "cannot_tell": 0
+        },
+        "out_of_order": {
+          "observed": 0,
+          "skipped": 0,
+          "out_of_order": 1,
+          "cannot_tell": 0
+        },
+        "cannot_tell": {
+          "observed": 0,
+          "skipped": 0,
+          "out_of_order": 0,
+          "cannot_tell": 0
+        }
+      },
+      "clips": [
+        {
+          "clip": "trainee_caliper_correct_1.mp4",
+          "task": "caliper",
+          "kind": "correct",
+          "transcript_source": "script",
+          "n_segments": 8,
+          "agreement": 1
+        },
+        {
+          "clip": "trainee_caliper_skip_1.mp4",
+          "task": "caliper",
+          "kind": "skip_critical",
+          "transcript_source": "script",
+          "n_segments": 7,
+          "agreement": 1
+        },
+        {
+          "clip": "trainee_caliper_order_1.mp4",
+          "task": "caliper",
+          "kind": "out_of_order",
+          "transcript_source": "script",
+          "n_segments": 8,
+          "agreement": 1
+        },
+        {
+          "clip": "trainee_extinguisher_skip_1.mp4",
+          "task": "extinguisher",
+          "kind": "skip_critical",
+          "transcript_source": "script",
+          "n_segments": 5,
+          "agreement": 1
+        },
+        {
+          "clip": "trainee_grinder_correct_1.mp4",
+          "task": "grinder",
+          "kind": "correct",
+          "transcript_source": "script",
+          "n_segments": 6,
+          "agreement": 1
+        }
+      ],
+      "known_failures": [],
+      "missing_clips": []
     },
-    "skipped": {
-      "observed": 0,
-      "skipped": 1,
-      "out_of_order": 1,
-      "cannot_tell": 0
-    },
-    "out_of_order": {
-      "observed": 0,
-      "skipped": 0,
-      "out_of_order": 1,
-      "cannot_tell": 0
-    },
-    "cannot_tell": {
-      "observed": 0,
-      "skipped": 0,
-      "out_of_order": 0,
-      "cannot_tell": 0
+    {
+      "name": "whisper-small",
+      "method": "Narration check on whisper-small speech-to-text of the synthetic TTS narration. Real STT; no video model.",
+      "n_clips": 5,
+      "n_steps": 36,
+      "per_step_agreement": 0.5,
+      "critical_skip_recall": 0.5,
+      "cannot_tell_rate": 0.19444444444444445,
+      "confusion": {
+        "observed": {
+          "observed": 16,
+          "skipped": 10,
+          "out_of_order": 0,
+          "cannot_tell": 7
+        },
+        "skipped": {
+          "observed": 0,
+          "skipped": 1,
+          "out_of_order": 1,
+          "cannot_tell": 0
+        },
+        "out_of_order": {
+          "observed": 0,
+          "skipped": 0,
+          "out_of_order": 1,
+          "cannot_tell": 0
+        },
+        "cannot_tell": {
+          "observed": 0,
+          "skipped": 0,
+          "out_of_order": 0,
+          "cannot_tell": 0
+        }
+      },
+      "clips": [
+        {
+          "clip": "trainee_caliper_correct_1.mp4",
+          "task": "caliper",
+          "kind": "correct",
+          "transcript_source": "whisper-small",
+          "n_segments": 8,
+          "agreement": 0.625
+        },
+        {
+          "clip": "trainee_caliper_skip_1.mp4",
+          "task": "caliper",
+          "kind": "skip_critical",
+          "transcript_source": "whisper-small",
+          "n_segments": 7,
+          "agreement": 0.5
+        },
+        {
+          "clip": "trainee_caliper_order_1.mp4",
+          "task": "caliper",
+          "kind": "out_of_order",
+          "transcript_source": "whisper-small",
+          "n_segments": 8,
+          "agreement": 0.5
+        },
+        {
+          "clip": "trainee_extinguisher_skip_1.mp4",
+          "task": "extinguisher",
+          "kind": "skip_critical",
+          "transcript_source": "whisper-small",
+          "n_segments": 1,
+          "agreement": 0.5
+        },
+        {
+          "clip": "trainee_grinder_correct_1.mp4",
+          "task": "grinder",
+          "kind": "correct",
+          "transcript_source": "whisper-small",
+          "n_segments": 6,
+          "agreement": 0.3333333333333333
+        }
+      ],
+      "known_failures": [
+        {
+          "clip": "trainee_caliper_correct_1.mp4",
+          "step_id": "s4",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 22.0 s"
+        },
+        {
+          "clip": "trainee_caliper_correct_1.mp4",
+          "step_id": "s6",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 34.0 s"
+        },
+        {
+          "clip": "trainee_caliper_correct_1.mp4",
+          "step_id": "s7",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 34.0 s"
+        },
+        {
+          "clip": "trainee_caliper_skip_1.mp4",
+          "step_id": "s2",
+          "safety_critical": true,
+          "label": "skipped",
+          "predicted": "out_of_order",
+          "evidence": "Heard after a later step at 21.0–27.0 s: “वरनिर कि जीरो से खिख पहले में सकेल पर जो निशान है, वो में सकेल रिटिंग है.”"
+        },
+        {
+          "clip": "trainee_caliper_skip_1.mp4",
+          "step_id": "s6",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_caliper_skip_1.mp4",
+          "step_id": "s7",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_caliper_skip_1.mp4",
+          "step_id": "s8",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_caliper_order_1.mp4",
+          "step_id": "s4",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 23.0 s"
+        },
+        {
+          "clip": "trainee_caliper_order_1.mp4",
+          "step_id": "s6",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_caliper_order_1.mp4",
+          "step_id": "s7",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_caliper_order_1.mp4",
+          "step_id": "s8",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_extinguisher_skip_1.mp4",
+          "step_id": "s2",
+          "safety_critical": true,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 0.0 s"
+        },
+        {
+          "clip": "trainee_extinguisher_skip_1.mp4",
+          "step_id": "s3",
+          "safety_critical": true,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 0.0 s"
+        },
+        {
+          "clip": "trainee_extinguisher_skip_1.mp4",
+          "step_id": "s6",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "cannot_tell",
+          "evidence": "Not heard, and no later step was heard"
+        },
+        {
+          "clip": "trainee_grinder_correct_1.mp4",
+          "step_id": "s1",
+          "safety_critical": true,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 6.0 s"
+        },
+        {
+          "clip": "trainee_grinder_correct_1.mp4",
+          "step_id": "s2",
+          "safety_critical": true,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 6.0 s"
+        },
+        {
+          "clip": "trainee_grinder_correct_1.mp4",
+          "step_id": "s3",
+          "safety_critical": true,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 6.0 s"
+        },
+        {
+          "clip": "trainee_grinder_correct_1.mp4",
+          "step_id": "s5",
+          "safety_critical": false,
+          "label": "observed",
+          "predicted": "skipped",
+          "evidence": "Not heard; a later step was heard at 23.0 s"
+        }
+      ],
+      "missing_clips": []
     }
-  },
-  "clips": [
-    {
-      "clip": "trainee_caliper_correct_1.mp4",
-      "task": "caliper",
-      "kind": "correct",
-      "transcript_source": "whisper-small",
-      "n_segments": 8,
-      "agreement": 0.625
-    },
-    {
-      "clip": "trainee_caliper_skip_1.mp4",
-      "task": "caliper",
-      "kind": "skip_critical",
-      "transcript_source": "whisper-small",
-      "n_segments": 7,
-      "agreement": 0.5
-    },
-    {
-      "clip": "trainee_caliper_order_1.mp4",
-      "task": "caliper",
-      "kind": "out_of_order",
-      "transcript_source": "whisper-small",
-      "n_segments": 8,
-      "agreement": 0.5
-    },
-    {
-      "clip": "trainee_extinguisher_skip_1.mp4",
-      "task": "extinguisher",
-      "kind": "skip_critical",
-      "transcript_source": "whisper-small",
-      "n_segments": 1,
-      "agreement": 0.5
-    },
-    {
-      "clip": "trainee_grinder_correct_1.mp4",
-      "task": "grinder",
-      "kind": "correct",
-      "transcript_source": "whisper-small",
-      "n_segments": 6,
-      "agreement": 0.3333333333333333
-    }
-  ],
-  "known_failures": [
-    {
-      "clip": "trainee_caliper_correct_1.mp4",
-      "step_id": "s4",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 22.0 s"
-    },
-    {
-      "clip": "trainee_caliper_correct_1.mp4",
-      "step_id": "s6",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 34.0 s"
-    },
-    {
-      "clip": "trainee_caliper_correct_1.mp4",
-      "step_id": "s7",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 34.0 s"
-    },
-    {
-      "clip": "trainee_caliper_skip_1.mp4",
-      "step_id": "s2",
-      "safety_critical": true,
-      "label": "skipped",
-      "predicted": "out_of_order",
-      "evidence": "Heard after a later step at 21.0–27.0 s: “वरनिर कि जीरो से खिख पहले में सकेल पर जो निशान है, वो में सकेल रिटिंग है.”"
-    },
-    {
-      "clip": "trainee_caliper_skip_1.mp4",
-      "step_id": "s6",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_caliper_skip_1.mp4",
-      "step_id": "s7",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_caliper_skip_1.mp4",
-      "step_id": "s8",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_caliper_order_1.mp4",
-      "step_id": "s4",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 23.0 s"
-    },
-    {
-      "clip": "trainee_caliper_order_1.mp4",
-      "step_id": "s6",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_caliper_order_1.mp4",
-      "step_id": "s7",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_caliper_order_1.mp4",
-      "step_id": "s8",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_extinguisher_skip_1.mp4",
-      "step_id": "s2",
-      "safety_critical": true,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 0.0 s"
-    },
-    {
-      "clip": "trainee_extinguisher_skip_1.mp4",
-      "step_id": "s3",
-      "safety_critical": true,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 0.0 s"
-    },
-    {
-      "clip": "trainee_extinguisher_skip_1.mp4",
-      "step_id": "s6",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "cannot_tell",
-      "evidence": "Not heard, and no later step was heard"
-    },
-    {
-      "clip": "trainee_grinder_correct_1.mp4",
-      "step_id": "s1",
-      "safety_critical": true,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 6.0 s"
-    },
-    {
-      "clip": "trainee_grinder_correct_1.mp4",
-      "step_id": "s2",
-      "safety_critical": true,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 6.0 s"
-    },
-    {
-      "clip": "trainee_grinder_correct_1.mp4",
-      "step_id": "s3",
-      "safety_critical": true,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 6.0 s"
-    },
-    {
-      "clip": "trainee_grinder_correct_1.mp4",
-      "step_id": "s5",
-      "safety_critical": false,
-      "label": "observed",
-      "predicted": "skipped",
-      "evidence": "Not heard; a later step was heard at 23.0 s"
-    }
-  ],
-  "missing_clips": []
+  ]
 }

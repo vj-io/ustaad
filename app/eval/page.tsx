@@ -7,17 +7,17 @@ import { VERDICTS } from "@/eval/metrics";
 export const dynamic = "force-dynamic";
 
 interface EvalRun extends Metrics {
+  name: string;
   method: string;
-  date: string;
   n_clips: number;
   clips: { clip: string; kind: string; transcript_source: string; n_segments: number; agreement: number }[];
   known_failures: StepRow[];
   missing_clips: string[];
 }
 
-async function loadRun(): Promise<EvalRun | null> {
+async function loadRuns(): Promise<{ date: string; runs: EvalRun[] } | null> {
   try {
-    return JSON.parse(await readFile(path.join(process.cwd(), "eval", "results", "latest.json"), "utf8")) as EvalRun;
+    return JSON.parse(await readFile(path.join(process.cwd(), "eval", "results", "latest.json"), "utf8")) as { date: string; runs: EvalRun[] };
   } catch {
     return null;
   }
@@ -27,17 +27,18 @@ const pct = (v: number | null) => (v === null ? "—" : `${(v * 100).toFixed(1)}
 
 export default async function EvalPage() {
   const { t } = await getT();
-  const run = await loadRun();
+  const data = await loadRuns();
+  const runs = data?.runs?.filter((r) => r.n_clips > 0) ?? [];
   return (
     <div className="space-y-5">
       <h1 className="text-3xl font-extrabold">{t("eval.title")}</h1>
       <p className="card border-l-4 !border-l-amber font-semibold">{t("eval.honesty")}</p>
-      {!run || run.n_clips === 0 ? (
-        <p className="card">{t("eval.no_run")}</p>
-      ) : (
-        <>
+      {runs.length === 0 && <p className="card">{t("eval.no_run")}</p>}
+      {runs.map((run) => (
+        <section key={run.name} className="space-y-4 border-t-4 border-ink pt-4" data-testid={`eval-run-${run.name}`}>
+          <h2 className="text-2xl font-extrabold">{t(`eval.run.${run.name}`)}</h2>
           <p className="text-sm text-muted">
-            {run.method} · <span className="font-mono">{run.date}</span> · {t("eval.n", { clips: run.n_clips, steps: run.n_steps })}
+            {run.method} · <span className="font-mono">{data?.date}</span> · {t("eval.n", { clips: run.n_clips, steps: run.n_steps })}
           </p>
           <div className="grid gap-3 sm:grid-cols-3">
             {[
@@ -113,8 +114,8 @@ export default async function EvalPage() {
               </ul>
             )}
           </section>
-        </>
-      )}
+        </section>
+      ))}
     </div>
   );
 }

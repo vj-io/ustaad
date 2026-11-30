@@ -103,5 +103,7 @@
   "common.synthetic": "कृत्रिम डेटा",
   "judge.script_note": "ट्रांसक्रिप्ट: सिंथेटिक क्लिप की नैरेशन स्क्रिप्ट (लाइव स्पीच पहचान नहीं)",
   "judge.steps": "चरण",
-  "cred.download": "JWT डाउनलोड"
+  "cred.download": "JWT डाउनलोड",
+  "eval.run.script": "रन 1: नैरेशन स्क्रिप्ट (मैचर लॉजिक की जाँच)",
+  "eval.run.whisper-small": "रन 2: whisper-small स्पीच-टू-टेक्स्ट (असली STT)"
 }

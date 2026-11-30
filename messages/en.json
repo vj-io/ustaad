@@ -103,5 +103,7 @@
   "common.synthetic": "Synthetic data",
   "judge.script_note": "Transcript: narration script of the synthetic clip (no live speech recognition)",
   "judge.steps": "steps",
-  "cred.download": "Download JWT"
+  "cred.download": "Download JWT",
+  "eval.run.script": "Run 1: narration scripts (tests the matcher logic)",
+  "eval.run.whisper-small": "Run 2: whisper-small speech-to-text (real STT)"
 }
