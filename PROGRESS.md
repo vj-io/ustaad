@@ -5,13 +5,16 @@
 
 ## Done
 - Next.js 16.4 (App Router, TS strict), Tailwind 4, ESLint, Vitest, Playwright; Hindi-default i18n (`messages/*.json`, cookie toggle).
+- Judge Mode guided tour at `/demo` (built by a parallel worker on branch `demo-tour` c07cfb0, merged here with `--no-ff`), linked from the nav and as the primary landing CTA.
 - P1: live webcam judge path (getUserMedia + MediaRecorder + hi-IN SpeechRecognition, 30 s cap, recording-relative timestamps); capture of a new task from live narration (each final segment -> draft step, "Narration draft — edit before approving"); doodle/sketchnote UI redesign (notebook tabs, stamps, sticky notes, ID-card credential with QR, hero sketch, 2036 capsule note); 360 px layout checked.
 - `lib/schemas.ts`, `lib/scorer.ts` (ARCHITECTURE §6), `lib/vc.ts` (jose EdDSA JWT-VC), `lib/narration.ts` (narration check), `lib/store.ts` (append-only FS/Blob store), `lib/models.ts` (gateway: timeout, 1 retry, ₹ log, daily cap, Gemini request builder), `lib/tutor.ts` (BM25 retrieval).
 - Judge flow: `/judge` fallback clip -> FAIL (s2 skipped, spoken feedback) -> retry correct clip -> PASS -> confirm as demo supervisor -> credential + QR -> `/verify/<id>` Valid.
 - Pages: landing, capture, SOP list/editor, tutor, assess (+ results timeline), review, credential, verify (+ `?format=json`), cluster, eval, judge. `/.well-known/did.json`, `/api/health`.
 
 ## Verified
-- `pnpm lint` clean; `pnpm test` 49 passed + 1 skipped (pg live test needs TEST_DATABASE_URL; the Render DB has an empty IP allow list so it is unreachable from outside Render); `pnpm build` clean, no warnings.
+- At eb70929 (live): `pnpm lint` clean; `pnpm test` 53 passed + 1 skipped; `pnpm build` clean; `pnpm test:e2e` 3/3 locally AND against the live URL (`E2E_BASE_URL=https://ustaad-fo42.onrender.com`): judge loop, live speech path, `/demo` 6 chapters -> FAIL -> PASS -> credential QR -> VALID -> TAMPERED. All nav routes 200 live.
+- Lighthouse (landing, local prod build, mobile preset, Playwright's cached Chromium on this Mac): performance 86 (target 90 not met; LCP 4.1 s is the Kalam Devanagari web font), accessibility 100, best practices 96, SEO 100.
+- Earlier: `pnpm lint` clean; `pnpm test` 49 passed + 1 skipped (pg live test needs TEST_DATABASE_URL; the Render DB has an empty IP allow list so it is unreachable from outside Render); `pnpm build` clean, no warnings.
 - `pnpm test:e2e` 2/2 (run with `PW_CHROMIUM_PATH=<cached chromium-headless-shell-1248>` because Playwright 1.65's pinned Chromium is not downloaded): judge fallback -> FAIL with s2 skipped and spoken "चरण 2 छूट गया — ज़ीरो एरर नहीं जाँचा" -> retry -> PASS -> confirm -> credential -> /verify Valid -> forged token Tampered, under 45 s; live path with stubbed SpeechRecognition -> PASS.
 - Deployed (curl on https://ustaad-fo42.onrender.com, commit 2a5d43b+): skip clip -> fail 0.875, s2 skipped; correct clip -> pass; trainee review -> 403; issue before confirm -> 409; supervisor confirm -> 200; credential issued; `/verify/<id>?format=json` -> valid with iss did:web:ustaad-fo42.onrender.com; `/verify/<id>?t=<jwt>` page Valid; payload-tampered token -> tampered; `/.well-known/did.json` 200; every nav route 200.
 - 0 console errors and 0 px horizontal overflow at 360 px on 12 routes (Playwright script, local prod build).
