@@ -36,7 +36,9 @@ export function keysFromEnv(): VcKeys {
   const raw = process.env.VC_PRIVATE_JWK;
   const issuer = process.env.VC_ISSUER_DID;
   if (!raw || !issuer) throw new Error("VC_PRIVATE_JWK and VC_ISSUER_DID must be set (pnpm vc:keygen)");
-  return { privateJwk: JSON.parse(raw) as JWK, issuer };
+  // Accepts the JWK as JSON or base64-encoded JSON (some env tooling splits values on commas).
+  const json = raw.trim().startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8");
+  return { privateJwk: JSON.parse(json) as JWK, issuer };
 }
 
 export async function issueCredential(id: string, c: SkillClaims, keys: VcKeys): Promise<string> {

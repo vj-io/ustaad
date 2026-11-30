@@ -38,3 +38,15 @@ describe("vc", async () => {
     expect(doc.verificationMethod[0].publicKeyJwk.x).toBe(keys.privateJwk.x);
   });
 });
+
+describe("keysFromEnv", () => {
+  it("accepts base64-encoded JWK", async () => {
+    const { keysFromEnv } = await import("@/lib/vc");
+    const jwk = await generateVcKey();
+    process.env.VC_PRIVATE_JWK = Buffer.from(JSON.stringify(jwk)).toString("base64");
+    process.env.VC_ISSUER_DID = "did:web:example.test";
+    expect(keysFromEnv().privateJwk.x).toBe(jwk.x);
+    process.env.VC_PRIVATE_JWK = JSON.stringify(jwk);
+    expect(keysFromEnv().privateJwk.x).toBe(jwk.x);
+  });
+});
