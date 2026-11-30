@@ -12,7 +12,7 @@ BUILD 2036 (official hackathon of the 11th TiE Global Summit, Indore) · **Front
 | Live demo | **https://ustaad-fo42.onrender.com** (no login; free hosting sleeps after 15 min idle, first load can take ~50 s) |
 | Judge Mode (guided 2-minute story on the live app) | https://ustaad-fo42.onrender.com/demo |
 | Try it yourself in 45 s | https://ustaad-fo42.onrender.com/judge |
-| Demo video (2:29) | https://github.com/vj-io/ustaad/releases/latest ([direct MP4](https://github.com/vj-io/ustaad/releases/download/v1.0-build2036/ustaad-demo.mp4)) |
+| Demo video (2:29) | **https://youtu.be/EsPs7B-GW8g** (also as a [GitHub release download](https://github.com/vj-io/ustaad/releases/tag/v1.0-build2036)) |
 | Deck (15 slides, official template) | [`docs/Ustaad_BUILD2036_Deck.pdf`](docs/Ustaad_BUILD2036_Deck.pdf) |
 | Impact case | [`docs/IMPACT_CASE.md`](docs/IMPACT_CASE.md) |
 | Evaluation | https://ustaad-fo42.onrender.com/eval · [`eval/results/latest.json`](eval/results/latest.json) |
