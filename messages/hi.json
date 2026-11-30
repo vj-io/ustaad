@@ -105,5 +105,7 @@
   "judge.steps": "चरण",
   "cred.download": "JWT डाउनलोड",
   "eval.run.script": "रन 1: नैरेशन स्क्रिप्ट (मैचर लॉजिक की जाँच)",
-  "eval.run.whisper-small": "रन 2: whisper-small स्पीच-टू-टेक्स्ट (असली STT)"
+  "eval.run.whisper-small": "रन 2: whisper-small स्पीच-टू-टेक्स्ट (असली STT)",
+  "judge.live_title": "या लाइव रिकॉर्ड करें (वेबकैम + माइक, 30 सेकंड)",
+  "judge.no_camera": "कैमरा/माइक की अनुमति नहीं मिली — फ़ॉलबैक क्लिप चलाएँ"
 }

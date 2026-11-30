@@ -105,5 +105,7 @@
   "judge.steps": "steps",
   "cred.download": "Download JWT",
   "eval.run.script": "Run 1: narration scripts (tests the matcher logic)",
-  "eval.run.whisper-small": "Run 2: whisper-small speech-to-text (real STT)"
+  "eval.run.whisper-small": "Run 2: whisper-small speech-to-text (real STT)",
+  "judge.live_title": "Or record live (webcam + mic, 30 s)",
+  "judge.no_camera": "No camera/mic permission — use the fallback clip"
 }

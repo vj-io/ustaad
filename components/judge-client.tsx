@@ -3,8 +3,11 @@ import { useEffect, useState } from "react";
 import { useT } from "./i18n-client";
 import { setCookie } from "./header";
 import { ResultsView, feedbackLines, speak } from "./results-view";
+import { LiveRecorder } from "./live-recorder";
+import { ConsentGate } from "./consent-gate";
 import { missedPhrase, type Sop } from "@/lib/sops";
 import type { Assessment } from "@/lib/data";
+import type { Segment } from "@/lib/schemas";
 
 type Cred = { id: string; jwt: string; qr_svg: string };
 
@@ -33,14 +36,15 @@ export function JudgeClient({ sop }: { sop: Sop }) {
 
   const missed = (s: Sop["steps"][number]) => (lang === "hi" ? missedPhrase(sop.task_key, s) : s.title_en);
 
-  async function grade(clip: string) {
+  async function grade(clip: string | null, segments?: Segment[], videoUrl?: string | null) {
     setStarted((s) => s ?? Date.now());
     setBusy(true);
     setError(null);
     setCred(null);
     try {
-      const res = await post<Assessment>("/api/assessments", { sop_id: sop.id, clip });
-      setA(res);
+      const body = clip ? { sop_id: sop.id, clip } : { sop_id: sop.id, segments, trainee_name: "Judge live attempt" };
+      const res = await post<Assessment>("/api/assessments", body);
+      setA(videoUrl ? { ...res, video_url: videoUrl } : res);
       const lines = feedbackLines(res, sop.steps, t, missed);
       if (lines.length) speak(lines.join("। "), lang);
     } catch {
@@ -87,6 +91,12 @@ export function JudgeClient({ sop }: { sop: Sop }) {
         )}
       </div>
       <p className="text-sm text-muted">{t("judge.script_note")}</p>
+      <details className="card">
+        <summary className="font-bold cursor-pointer min-h-12 flex items-center">{t("judge.live_title")}</summary>
+        <ConsentGate scope="judge_recording">
+          <LiveRecorder disabled={busy} onDone={(segs, url) => grade(null, segs, url)} />
+        </ConsentGate>
+      </details>
       {busy && <p className="text-xl font-bold" role="status">{t("judge.grading")}</p>}
       {error && <p className="text-skipped font-bold" role="alert">{error}</p>}
       {a && (
