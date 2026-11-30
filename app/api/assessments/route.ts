@@ -16,7 +16,7 @@ const Body = z.object({
 export async function GET() {
   try {
     const all = await listAssessments();
-    return NextResponse.json(all.sort((a, b) => b.created_at.localeCompare(a.created_at)));
+    return NextResponse.json(all.sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? "")));
   } catch (e) {
     return handle(e);
   }

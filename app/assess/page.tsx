@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AssessPage() {
   const { lang, t } = await getT();
-  const list = (await listAssessments()).sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 30);
+  const list = (await listAssessments()).sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? "")).slice(0, 30);
   const clips = TRAINEE_CLIPS.map((c) => ({ clip: c.file.replace(/\.mp4$/, ""), task: c.task, trainee: c.trainee, kind: c.kind }));
   return (
     <div className="flex flex-col gap-5">

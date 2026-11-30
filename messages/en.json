@@ -136,5 +136,11 @@
   "limits.text": "Demo data and videos are synthetic. There is no video-model key yet, so attempts are graded from the spoken narration (narration check), not by watching the video.",
   "landing.eval_link": "Real evaluation numbers",
   "landing.verify_link": "Check a sample credential",
-  "judge.poster_alt": "Trainee clip poster (synthetic)"
+  "judge.poster_alt": "Trainee clip poster (synthetic)",
+  "hero.speak": "Speak",
+  "hero.steps": "Steps",
+  "hero.proof": "Proof",
+  "capsule.title": "Message for the 2036 Capsule",
+  "capsule.body": "A recording of a master's know-how that will still be teaching people in 2036.",
+  "cred.passport": "Skill passport"
 }

@@ -49,13 +49,19 @@ export function Header({ role }: { role: Role }) {
             ))}
           </select>
           <button
-            className="btn !min-h-10 !px-3"
+            className="hand font-bold flex items-center gap-1.5 min-h-10 px-1"
+            aria-label={lang === "hi" ? "English" : "हिंदी"}
             onClick={() => {
               setCookie("lang", lang === "hi" ? "en" : "hi");
               router.refresh();
             }}
           >
-            {lang === "hi" ? "English" : "हिंदी"}
+            <span className={lang === "hi" ? "swash" : "text-muted"}>हिं</span>
+            <svg viewBox="0 0 52 28" className="w-12 h-7" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
+              <path d="M14 3c8-1 17-1 25 0 7 1 11 6 11 11s-4 10-11 11c-8 1-17 1-25 0C7 24 2 20 2 14S7 4 14 3z" fill="var(--color-card)" />
+              <circle cx={lang === "hi" ? 14 : 38} cy="14" r="8" fill="var(--color-marker)" />
+            </svg>
+            <span className={lang === "en" ? "swash" : "text-muted"}>EN</span>
           </button>
         </div>
         <nav className="w-full flex gap-1 overflow-x-auto pt-1 -mb-[2px]" aria-label="Main">

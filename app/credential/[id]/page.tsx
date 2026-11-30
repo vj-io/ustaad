@@ -15,7 +15,7 @@ export default async function CredentialPage({ params }: { params: Promise<{ id:
   if (!rec) notFound();
   const h = await headers();
   const origin = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
-  const qr = await QRCode.toString(`${origin}/verify/${id}?t=${rec.jwt}`, { type: "svg", margin: 1 });
+  const qr = await QRCode.toString(`${origin}/verify/${id}`, { type: "svg", margin: 1 });
   const status = await verifyById(id);
   return (
     <div className="flex flex-col gap-4 max-w-2xl">

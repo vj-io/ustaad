@@ -3,6 +3,7 @@ import { getT } from "@/lib/i18n";
 import { listJson } from "@/lib/store";
 import type { CredentialRecord } from "@/lib/data";
 import { CameraIcon, CertificateIcon, ChecklistIcon, MicIcon } from "@/components/icons";
+import { CapsuleNote, HeroSketch } from "@/components/hero-sketch";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ const FLOW = [
 async function sampleCredential(): Promise<CredentialRecord | null> {
   try {
     const all = await listJson<CredentialRecord>("credentials/");
-    return all.sort((a, b) => b.issued_at.localeCompare(a.issued_at))[0] ?? null;
+    return all.sort((a, b) => (b.issued_at ?? "").localeCompare(a.issued_at ?? ""))[0] ?? null;
   } catch {
     return null;
   }
@@ -36,12 +37,15 @@ export default async function Landing() {
   const sample = await sampleCredential();
   return (
     <div className="flex flex-col gap-8">
-      <section className="flex flex-col gap-3 pt-2">
-        <h1 className="text-5xl sm:text-7xl font-bold leading-tight">
-          <span className="swash">{t("landing.banner")}</span>
-        </h1>
-        <p className="hand text-2xl sm:text-4xl font-bold leading-snug" lang="hi">{t("landing.tag_hi")}</p>
-        <p className="text-lg text-muted" lang="en">{t("landing.tag_en")}</p>
+      <section className="grid gap-6 lg:grid-cols-[3fr_2fr] items-center pt-2">
+        <div className="flex flex-col gap-3">
+          <h1 className="text-5xl sm:text-7xl font-bold leading-tight">
+            <span className="swash">{t("landing.banner")}</span>
+          </h1>
+          <p className="hand text-2xl sm:text-4xl font-bold leading-snug" lang="hi">{t("landing.tag_hi")}</p>
+          <p className="text-lg text-muted" lang="en">{t("landing.tag_en")}</p>
+        </div>
+        <HeroSketch labels={[t("hero.speak"), t("hero.steps"), t("hero.proof")]} />
       </section>
 
       <section aria-labelledby="flow-h">
@@ -88,6 +92,8 @@ export default async function Landing() {
           </ul>
         </div>
       </section>
+
+      <CapsuleNote title={t("capsule.title")} body={t("capsule.body")} />
 
       <section className="postit flex flex-col gap-2" aria-labelledby="limits-h">
         <h2 id="limits-h" className="text-xl font-bold">{t("limits.title")}</h2>

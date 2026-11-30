@@ -12,7 +12,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const { id } = await searchParams;
   const { lang, t } = await getT();
   const role = await getRole();
-  const all = (await listAssessments()).sort((a, b) => b.created_at.localeCompare(a.created_at));
+  const all = (await listAssessments()).sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""));
   const reviews = new Map((await Promise.all(all.map(async (a) => [a.id, await getReview(a.id)] as const))));
   const creds = await listJson<CredentialRecord>("credentials/");
   const selected = all.find((a) => a.id === id) ?? all.find((a) => !reviews.get(a.id));
