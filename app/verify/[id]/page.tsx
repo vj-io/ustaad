@@ -1,0 +1,49 @@
+import { verifyById } from "@/lib/data";
+import { getT } from "@/lib/i18n";
+
+export const dynamic = "force-dynamic";
+
+const BANNER = { valid: "bg-valid", revoked: "bg-revoked", tampered: "bg-tampered", not_found: "bg-cannot_tell" } as const;
+
+export default async function VerifyPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ jwt?: string }> }) {
+  const { id } = await params;
+  const { jwt } = await searchParams;
+  const { t } = await getT();
+  const r = await verifyById(id, jwt);
+  const subject = (r.claims?.vc as { credentialSubject?: Record<string, string | number> } | undefined)?.credentialSubject;
+  const rows: [string, string | number | undefined][] = subject
+    ? [
+        [t("cred.worker"), subject.name],
+        [t("cred.task"), subject.task],
+        [t("cred.sop"), subject.sop_version],
+        [t("assess.score"), `${Math.round(Number(subject.score) * 100)}%`],
+        [t("cred.issuer"), String(r.claims?.iss ?? "")],
+        [t("cred.date"), r.claims?.iat ? new Date(Number(r.claims.iat) * 1000).toISOString().slice(0, 10) : ""],
+        ["Attested by", subject.attested_by],
+        [t("cred.hash"), subject.evidence_sha256],
+      ]
+    : [];
+  return (
+    <div className="flex flex-col gap-4 max-w-2xl">
+      <h1 className="text-2xl font-extrabold">{t("verify.title")}</h1>
+      <div className={`${BANNER[r.status]} text-white rounded-2xl p-6 text-4xl font-extrabold`} data-testid="verify-status" data-status={r.status}>
+        {t(`verify.${r.status}`)}
+      </div>
+      {r.revoked_at && <p className="chip self-start">revoked_at {r.revoked_at}</p>}
+      <p className="card font-semibold border-l-8 !border-l-amber">{t("cred.disclaimer")}</p>
+      {rows.length > 0 && (
+        <dl className="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+          {rows.map(([k, v]) => (
+            <div key={k} className="contents">
+              <dt className="text-muted">{k}</dt>
+              <dd className={`break-all ${k === t("cred.hash") || k === t("cred.issuer") ? "font-mono text-sm" : "font-semibold"}`}>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <a className="btn self-start" href={`/verify/${id}?format=json`}>
+        {t("verify.json")}
+      </a>
+    </div>
+  );
+}

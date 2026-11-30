@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Design tokens: the only place colours are defined. */
+@theme {
+  --color-ink: #15171c;
+  --color-ink-2: #3a3e47;
+  --color-muted: #5f6470;
+  --color-paper: #f7f7f5;
+  --color-card: #ffffff;
+  --color-line: #d9dad6;
+  --color-amber: #f2a900;
+  --color-amber-ink: #15171c;
+  --color-observed: #1f9d55;
+  --color-skipped: #d64545;
+  --color-out_of_order: #e08a00;
+  --color-cannot_tell: #8a8f98;
+  --color-valid: #1f9d55;
+  --color-revoked: #e08a00;
+  --color-tampered: #d64545;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  border: 2px solid var(--color-ink);
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+.btn-primary {
+  background: var(--color-amber);
+  border-color: var(--color-amber);
+  color: var(--color-amber-ink);
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+.btn:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.field {
+  width: 100%;
+  min-height: 48px;
+  border: 2px solid var(--color-line);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-card);
+}

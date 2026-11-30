@@ -1,0 +1,59 @@
+{
+  "_note": "Canonical seed SOPs (synthetic). Master narrations are spoken by a TTS stand-in, not a real worker. Timestamps are seconds into the master video seed/videos/master_<key>.mp4. 'keywords' are spoken cue words used by the narration check.",
+  "tasks": [
+    {
+      "key": "caliper",
+      "name_hi": "वर्नियर कैलिपर से रीडिंग लेना",
+      "name_en": "Vernier caliper reading",
+      "trade": "Fitter / QC",
+      "master": { "name": "Ramesh Patidar (synthetic)", "org": "Malwa Auto Components, Pithampur (synthetic)" },
+      "steps": [
+        { "id": "s1", "title_hi": "जबड़े साफ़ करें", "title_en": "Clean the jaws", "quote": "पहले जबड़े को कपड़े से अच्छे से साफ़ कर लो, धूल या तेल नहीं रहना चाहिए।", "tools": ["cotton cloth"], "acceptance": "Both jaw faces wiped; no chips or oil visible", "safety_critical": false, "t_start": 1.0, "t_end": 8.0, "keywords": ["साफ", "कपड़", "clean", "cloth", "saaf"] },
+        { "id": "s2", "title_hi": "ज़ीरो एरर जाँचें", "title_en": "Check zero error", "quote": "अब जबड़े बंद करके देखो, वर्नियर का ज़ीरो मेन स्केल के ज़ीरो से मिल रहा है या नहीं।", "tools": ["vernier caliper"], "acceptance": "Jaws closed; vernier zero aligned with main-scale zero, or the error is noted with sign", "safety_critical": true, "t_start": 8.0, "t_end": 17.0, "keywords": ["ज़ीरो", "जीरो", "zero", "एरर", "error"] },
+        { "id": "s3", "title_hi": "लॉक स्क्रू ढीला करें", "title_en": "Loosen the lock screw", "quote": "लॉक स्क्रू थोड़ा ढीला करो ताकि जबड़ा आराम से खिसके।", "tools": ["vernier caliper"], "acceptance": "Sliding jaw moves freely", "safety_critical": false, "t_start": 17.0, "t_end": 23.0, "keywords": ["लॉक", "स्क्रू", "ढीला", "lock", "screw", "loose"] },
+        { "id": "s4", "title_hi": "बोल्ट को जबड़ों में सीधा रखें", "title_en": "Place the bolt square in the jaws", "quote": "बोल्ट को जबड़ों के बीच सीधा रखो, तिरछा नहीं, जबड़े के अंदर वाले हिस्से में।", "tools": ["M10 bolt"], "acceptance": "Part perpendicular to the jaws, held deep in the jaw", "safety_critical": false, "t_start": 23.0, "t_end": 31.0, "keywords": ["बोल्ट", "सीधा", "रखो", "bolt", "place", "straight"] },
+        { "id": "s5", "title_hi": "हल्के दबाव से बंद करके लॉक करें", "title_en": "Close with light pressure and lock", "quote": "हल्के हाथ से जबड़ा बंद करो, ज़्यादा ज़ोर नहीं, फिर लॉक कस दो।", "tools": ["vernier caliper"], "acceptance": "Jaws touch the part without force; lock screw tightened", "safety_critical": false, "t_start": 31.0, "t_end": 38.0, "keywords": ["हल्के", "बंद", "दबाव", "कस", "pressure", "close", "tight"] },
+        { "id": "s6", "title_hi": "मेन स्केल पढ़ें", "title_en": "Read the main scale", "quote": "वर्नियर के ज़ीरो से ठीक पहले मेन स्केल पर जो निशान है, वो मेन स्केल रीडिंग है।", "tools": ["vernier caliper"], "acceptance": "Main-scale reading noted in mm", "safety_critical": false, "t_start": 38.0, "t_end": 46.0, "keywords": ["मेन स्केल", "मेन", "main scale", "main"] },
+        { "id": "s7", "title_hi": "वर्नियर की मिलती लाइन पढ़ें", "title_en": "Read the matching vernier line", "quote": "अब देखो वर्नियर की कौन सी लाइन मेन स्केल की लाइन से बिल्कुल सीध में है।", "tools": ["vernier caliper"], "acceptance": "Coinciding vernier division identified", "safety_critical": false, "t_start": 46.0, "t_end": 54.0, "keywords": ["वर्नियर", "लाइन", "सीध", "vernier", "line"] },
+        { "id": "s8", "title_hi": "ज़ीरो एरर घटाकर रीडिंग लिखें", "title_en": "Record the reading minus zero error", "quote": "रीडिंग जोड़ो, ज़ीरो एरर घटाओ, और कार्ड पर लिख दो। दस दशमलव शून्य दो मिलीमीटर।", "tools": ["record card", "pen"], "acceptance": "Reading = MSR + VSD x 0.02 mm - zero error, written to 0.02 mm", "safety_critical": false, "t_start": 54.0, "t_end": 63.0, "keywords": ["लिख", "रीडिंग", "कार्ड", "write", "record", "reading"] }
+      ]
+    },
+    {
+      "key": "extinguisher",
+      "name_hi": "अग्निशामक यंत्र चलाना (PASS)",
+      "name_en": "Fire extinguisher use (PASS)",
+      "trade": "Shop-floor safety",
+      "master": { "name": "Shabana Qureshi (synthetic)", "org": "Dewas Polymers (synthetic)" },
+      "steps": [
+        { "id": "s1", "title_hi": "प्रेशर गेज हरे में है, जाँचें", "title_en": "Check the pressure gauge is in green", "quote": "पहले गेज देखो, सुई हरे हिस्से में होनी चाहिए।", "tools": ["ABC extinguisher"], "acceptance": "Needle in the green band", "safety_critical": true, "t_start": 1.0, "t_end": 7.0, "keywords": ["गेज", "हरे", "सुई", "gauge", "green"] },
+        { "id": "s2", "title_hi": "पिन खींचें", "title_en": "Pull the pin", "quote": "सेफ़्टी पिन खींचो, सील टूट जाएगी।", "tools": ["ABC extinguisher"], "acceptance": "Pin fully removed", "safety_critical": true, "t_start": 7.0, "t_end": 13.0, "keywords": ["पिन", "खींच", "pin", "pull"] },
+        { "id": "s3", "title_hi": "आग की जड़ पर निशाना लगाएँ", "title_en": "Aim at the base of the fire", "quote": "नोज़ल को आग की जड़ पर रखो, लपटों पर नहीं।", "tools": ["nozzle"], "acceptance": "Nozzle pointed at the base, from 2 to 3 m", "safety_critical": true, "t_start": 13.0, "t_end": 20.0, "keywords": ["जड़", "नोज़ल", "निशाना", "aim", "base"] },
+        { "id": "s4", "title_hi": "हैंडल दबाएँ", "title_en": "Squeeze the handle", "quote": "अब हैंडल को धीरे-धीरे पूरा दबाओ।", "tools": ["handle"], "acceptance": "Steady discharge", "safety_critical": false, "t_start": 20.0, "t_end": 26.0, "keywords": ["हैंडल", "दबा", "squeeze", "handle"] },
+        { "id": "s5", "title_hi": "दाएँ-बाएँ झाड़ू की तरह चलाएँ", "title_en": "Sweep side to side", "quote": "झाड़ू की तरह दाएँ-बाएँ घुमाओ जब तक आग बुझ न जाए।", "tools": ["nozzle"], "acceptance": "Side-to-side sweep across the base", "safety_critical": false, "t_start": 26.0, "t_end": 33.0, "keywords": ["झाड़ू", "दाएँ", "बाएँ", "sweep"] },
+        { "id": "s6", "title_hi": "पीछे हटें, पीठ न फेरें", "title_en": "Back away, never turn your back", "quote": "आग बुझने पर भी पीठ मत फेरो, धीरे-धीरे पीछे हटो।", "tools": [], "acceptance": "Operator backs away facing the fire", "safety_critical": false, "t_start": 33.0, "t_end": 40.0, "keywords": ["पीछे", "पीठ", "back"] }
+      ]
+    },
+    {
+      "key": "grinder",
+      "name_hi": "बेंच ग्राइंडर चालू करने से पहले जाँच",
+      "name_en": "Bench grinder pre-start check",
+      "trade": "Machining",
+      "master": { "name": "Mohan Verma (synthetic)", "org": "Sanwer Road Engineering Works (synthetic)" },
+      "steps": [
+        { "id": "s1", "title_hi": "सेफ़्टी चश्मा पहनें", "title_en": "Wear safety glasses", "quote": "सबसे पहले सेफ़्टी चश्मा पहनो, बिना चश्मे के मशीन को हाथ नहीं।", "tools": ["safety glasses"], "acceptance": "Glasses on before touching the machine", "safety_critical": true, "t_start": 1.0, "t_end": 7.0, "keywords": ["चश्मा", "glasses", "goggles"] },
+        { "id": "s2", "title_hi": "व्हील गार्ड जाँचें", "title_en": "Check the wheel guard is in place", "quote": "व्हील गार्ड लगा है और कसा हुआ है, ये देखो।", "tools": ["wheel guard"], "acceptance": "Guard fitted and tight", "safety_critical": true, "t_start": 7.0, "t_end": 13.0, "keywords": ["गार्ड", "guard"] },
+        { "id": "s3", "title_hi": "टूल रेस्ट का गैप 3 mm से कम", "title_en": "Tool rest gap under 3 mm", "quote": "टूल रेस्ट और व्हील के बीच तीन मिलीमीटर से ज़्यादा गैप नहीं।", "tools": ["feeler gauge"], "acceptance": "Gap 3 mm or less", "safety_critical": true, "t_start": 13.0, "t_end": 20.0, "keywords": ["टूल रेस्ट", "गैप", "rest", "gap"] },
+        { "id": "s4", "title_hi": "व्हील में दरार देखें", "title_en": "Inspect the wheel for cracks", "quote": "व्हील को घुमाकर देखो, कहीं दरार या टूट तो नहीं।", "tools": [], "acceptance": "No visible cracks or chips", "safety_critical": true, "t_start": 20.0, "t_end": 27.0, "keywords": ["दरार", "crack", "व्हील"] },
+        { "id": "s5", "title_hi": "चालू करते समय साइड में खड़े हों", "title_en": "Stand to the side when starting", "quote": "स्विच ऑन करते वक़्त सामने नहीं, साइड में खड़े रहो।", "tools": [], "acceptance": "Operator out of the wheel's plane at start", "safety_critical": false, "t_start": 27.0, "t_end": 33.0, "keywords": ["साइड", "side", "स्विच"] },
+        { "id": "s6", "title_hi": "एक मिनट खाली चलाएँ", "title_en": "Run idle for one minute", "quote": "पहले एक मिनट खाली चलने दो, फिर काम शुरू।", "tools": [], "acceptance": "One minute idle run before grinding", "safety_critical": false, "t_start": 33.0, "t_end": 40.0, "keywords": ["मिनट", "खाली", "minute", "idle"] }
+      ]
+    }
+  ],
+  "trainee_clips": [
+    { "file": "trainee_caliper_correct_1.mp4", "task": "caliper", "kind": "correct", "trainee": "Sunita Yadav (synthetic)", "order": ["s1","s2","s3","s4","s5","s6","s7","s8"] },
+    { "file": "trainee_caliper_skip_1.mp4", "task": "caliper", "kind": "skip_critical", "trainee": "Judge fallback (synthetic)", "order": ["s1","s3","s4","s5","s6","s7","s8"], "note": "Skips s2 zero-error check: the Judge Test fallback clip" },
+    { "file": "trainee_caliper_order_1.mp4", "task": "caliper", "kind": "out_of_order", "trainee": "Arjun Meena (synthetic)", "order": ["s1","s3","s2","s4","s5","s6","s7","s8"] },
+    { "file": "trainee_extinguisher_skip_1.mp4", "task": "extinguisher", "kind": "skip_critical", "trainee": "Imran Khan (synthetic)", "order": ["s2","s3","s4","s5","s6"] },
+    { "file": "trainee_grinder_correct_1.mp4", "task": "grinder", "kind": "correct", "trainee": "Pooja Rathore (synthetic)", "order": ["s1","s2","s3","s4","s5","s6"] }
+  ]
+}
