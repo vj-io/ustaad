@@ -31,7 +31,7 @@ export default async function EvalPage() {
   const runs = data?.runs?.filter((r) => r.n_clips > 0) ?? [];
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-bold">{t("eval.title")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("eval.title")}</span></h1>
       <p className="card font-semibold">{t("eval.honesty")}</p>
       {runs.length === 0 && <p className="card">{t("eval.no_run")}</p>}
       {runs.map((run) => (

@@ -19,7 +19,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const sop = selected ? await getSop(selected.sop_id, selected.sop_version) : null;
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-3xl font-bold">{t("review.title")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("review.title")}</span></h1>
       {role !== "supervisor" && <p className="card font-semibold">{t("review.need_supervisor")}</p>}
       {all.length === 0 && <p className="text-muted">{t("review.none")}</p>}
       <ul className="flex flex-wrap gap-2">

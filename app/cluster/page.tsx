@@ -9,7 +9,7 @@ export default async function ClusterPage() {
   const cells = heatmap();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">{t("cluster.title")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("cluster.title")}</span></h1>
       <p className="stamp text-2xl !text-ink">{t("common.synthetic")}</p>
       <p className="text-ink-2">{t("cluster.sub")}</p>
       <div className="card overflow-x-auto">

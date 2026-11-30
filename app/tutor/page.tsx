@@ -8,7 +8,7 @@ export default async function TutorPage({ searchParams }: { searchParams: Promis
   const current = SEEDED_SOPS.find((s) => s.id === sop) ?? SEEDED_SOPS[0];
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">{t("tutor.title")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("tutor.title")}</span></h1>
       <nav className="flex flex-wrap gap-2" aria-label={t("tutor.pick")}>
         {SEEDED_SOPS.map((s) => (
           <a key={s.id} href={`/tutor?sop=${s.id}`} className={`btn ${s.id === current.id ? "btn-primary" : ""}`}>

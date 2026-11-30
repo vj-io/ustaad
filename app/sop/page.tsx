@@ -9,7 +9,7 @@ export default async function SopList() {
   const sops = await listSops();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">{t("sop.list")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("sop.list")}</span></h1>
       <ul className="grid gap-3 sm:grid-cols-2">
         {sops.map((s) => (
           <li key={s.id}>

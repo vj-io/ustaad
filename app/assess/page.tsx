@@ -12,7 +12,7 @@ export default async function AssessPage() {
   const clips = TRAINEE_CLIPS.map((c) => ({ clip: c.file.replace(/\.mp4$/, ""), task: c.task, trainee: c.trainee, kind: c.kind }));
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="text-3xl font-bold">{t("assess.title")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("assess.title")}</span></h1>
       <AssessRunner clips={clips} />
       <section>
         <h2 className="text-xl font-bold mb-2">{t("assess.list")}</h2>

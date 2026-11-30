@@ -8,7 +8,7 @@ export default async function CapturePage() {
   const { t, lang } = await getT();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">{t("capture.title")}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{t("capture.title")}</span></h1>
       <p className="text-xl font-bold text-ink-2">💡 {t("capture.tip")}</p>
       <ConsentGate scope="capture.master_recording">
         <div className="flex flex-col gap-6">

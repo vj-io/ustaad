@@ -16,7 +16,7 @@ export default async function SopPage({ params, searchParams }: { params: Promis
   const role = await getRole();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-bold">{lang === "hi" ? sop.name_hi : sop.name_en}</h1>
+      <h1 className="text-4xl font-bold"><span className="swash">{lang === "hi" ? sop.name_hi : sop.name_en}</span></h1>
       <p className="text-ink-2">
         {sop.master_name} · {sop.org}
       </p>
