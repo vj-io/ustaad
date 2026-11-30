@@ -6,12 +6,12 @@ export type ModeKey = "gemini" | "narration" | "mock" | "browser_speech";
 
 export function ModeBadge({ mode }: { mode: ModeKey }) {
   const { t } = useT();
-  return <span className="chip !bg-ink !text-paper">{t(`mode.${mode}`)}</span>;
+  return <span className="chip hand !text-sm font-bold !border-dashed">{t(`mode.${mode}`)}</span>;
 }
 
 export function AiLabel() {
   const { t } = useT();
-  return <p className="text-sm font-semibold text-ink-2 border-l-4 border-amber pl-2">{t("ai.suggestion")}</p>;
+  return <p className="hand text-lg font-bold"><span className="swash">{t("ai.suggestion")}</span></p>;
 }
 
 export function CostBadges({ cost, latency }: { cost: number; latency: number }) {
@@ -39,7 +39,11 @@ export function verdictBg(v: Verdict) {
 export function VerdictPill({ v, mode }: { v: Verdict; mode?: ModeKey }) {
   const { t } = useT();
   const label = v === "observed" && mode === "narration" ? t("verdict.heard") : t(`verdict.${v}`);
-  return <span className={`${BG[v]} text-white rounded-full px-2 py-0.5 text-sm font-bold`}>{label}</span>;
+  return (
+    <span className="stamp text-sm !text-ink" style={{ "--stamp": `var(--color-${v})` } as React.CSSProperties}>
+      {label}
+    </span>
+  );
 }
 
 export function ts(sec: number | null) {

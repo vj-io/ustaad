@@ -10,7 +10,7 @@ export function ConsentGate({ scope, children }: { scope: string; children: Reac
   const [err, setErr] = useState(false);
   if (ok) return <>{children}</>;
   return (
-    <div className="card space-y-3 border-l-4 !border-l-amber">
+    <div className="card space-y-3">
       <h2 className="text-xl font-bold">{t("consent.title")}</h2>
       <p>{t("consent.body")}</p>
       {err && <p className="text-skipped font-semibold">{t("common.error")}</p>}

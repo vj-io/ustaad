@@ -11,8 +11,8 @@ export default async function JudgePage() {
   if (!sop) notFound();
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-3xl sm:text-5xl font-extrabold">{t("judge.title")}</h1>
-      <p className="text-lg">{t("judge.sub")}</p>
+      <h1 className="text-4xl sm:text-6xl font-bold"><span className="swash">{t("judge.title")}</span></h1>
+      <p className="hand text-xl">{t("judge.sub")}</p>
       <p className="chip self-start">
         SOP v{sop.version} · {lang === "hi" ? sop.name_hi : sop.name_en} · {sop.steps.length} {t("judge.steps")}
       </p>

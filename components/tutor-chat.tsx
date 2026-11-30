@@ -112,7 +112,7 @@ export function TutorChat({ sopId, video }: { sopId: string; video: string }) {
             controls
             playsInline
             preload="metadata"
-            className="w-full rounded-xl bg-ink aspect-video"
+            className="w-full rounded-md bg-ink border-2 border-ink aspect-video"
             onError={() => setVideoError(true)}
             onTimeUpdate={(e) => {
               if (stopAt.current !== null && e.currentTarget.currentTime >= stopAt.current) {
@@ -128,7 +128,7 @@ export function TutorChat({ sopId, video }: { sopId: string; video: string }) {
         <div className="card min-h-48 space-y-2" aria-live="polite">
           {msgs.length === 0 && <p className="text-muted">{t("tutor.example")}</p>}
           {msgs.map((m, i) => (
-            <div key={i} className={`rounded-2xl px-3 py-2 max-w-[90%] ${m.who === "me" ? "ml-auto bg-ink text-paper" : m.safety ? "bg-skipped text-white font-bold" : "bg-paper border border-line"}`}>
+            <div key={i} className={`rounded-2xl px-3 py-2 max-w-[90%] ${m.who === "me" ? "ml-auto card card-2 !py-2" : m.safety ? "card !border-skipped !border-4 font-bold" : "postit !py-2"}`}>
               <p>{m.text}</p>
               {m.step_id && m.clip && (
                 <button className="chip mt-1" onClick={() => play(m.clip!.t_start, m.clip!.t_end)}>

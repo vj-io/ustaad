@@ -16,13 +16,13 @@ export default async function SopPage({ params, searchParams }: { params: Promis
   const role = await getRole();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-extrabold">{lang === "hi" ? sop.name_hi : sop.name_en}</h1>
+      <h1 className="text-3xl font-bold">{lang === "hi" ? sop.name_hi : sop.name_en}</h1>
       <p className="text-ink-2">
         {sop.master_name} · {sop.org}
       </p>
       <p className="flex flex-wrap gap-2 items-center">
         <span className="chip">v{sop.version}</span>
-        <span className={`chip ${sop.status === "approved" ? "!bg-observed !text-white" : "!bg-amber"}`}>
+        <span className={`chip ${sop.status === "approved" ? "!border-observed !border-2 font-bold" : "!bg-marker"}`}>
           {sop.status === "approved" ? `🔒 ${t("sop.locked")}` : t("sop.status.draft")}
         </span>
         {sop.approved_by && <span className="text-sm text-muted">{t("sop.approved_by")}: {sop.approved_by}</span>}

@@ -9,7 +9,7 @@ export default async function SopList() {
   const sops = await listSops();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-extrabold">{t("sop.list")}</h1>
+      <h1 className="text-3xl font-bold">{t("sop.list")}</h1>
       <ul className="grid gap-3 sm:grid-cols-2">
         {sops.map((s) => (
           <li key={s.id}>
@@ -18,7 +18,7 @@ export default async function SopList() {
               <p className="text-sm text-muted">{s.master_name} · {s.trade}</p>
               <p className="mt-1 flex gap-2">
                 <span className="chip">v{s.version}</span>
-                <span className={`chip ${s.status === "approved" ? "!bg-observed !text-white" : "!bg-amber"}`}>{t(`sop.status.${s.status}`)}</span>
+                <span className={`chip ${s.status === "approved" ? "!border-observed !border-2 font-bold" : "!bg-marker"}`}>{t(`sop.status.${s.status}`)}</span>
                 <span className="chip">{t("sop.n_steps", { n: s.steps.length })}</span>
               </p>
             </Link>

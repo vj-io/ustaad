@@ -15,7 +15,7 @@ export default async function AssessmentPage({ params }: { params: Promise<{ id:
   const review = await getReview(id);
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-extrabold">
+      <h1 className="text-2xl font-bold">
         {lang === "hi" ? a.task_name_hi : a.task_name_en} · {a.trainee_name}
       </h1>
       {a.clip && <p className="text-sm text-muted">{t("judge.script_note")}</p>}

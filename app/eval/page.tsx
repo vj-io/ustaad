@@ -31,12 +31,12 @@ export default async function EvalPage() {
   const runs = data?.runs?.filter((r) => r.n_clips > 0) ?? [];
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-extrabold">{t("eval.title")}</h1>
-      <p className="card border-l-4 !border-l-amber font-semibold">{t("eval.honesty")}</p>
+      <h1 className="text-3xl font-bold">{t("eval.title")}</h1>
+      <p className="card font-semibold">{t("eval.honesty")}</p>
       {runs.length === 0 && <p className="card">{t("eval.no_run")}</p>}
       {runs.map((run) => (
         <section key={run.name} className="space-y-4 border-t-4 border-ink pt-4" data-testid={`eval-run-${run.name}`}>
-          <h2 className="text-2xl font-extrabold">{t(`eval.run.${run.name}`)}</h2>
+          <h2 className="text-2xl font-bold">{t(`eval.run.${run.name}`)}</h2>
           <p className="text-sm text-muted">
             {run.method} · <span className="font-mono">{data?.date}</span> · {t("eval.n", { clips: run.n_clips, steps: run.n_steps })}
           </p>
@@ -48,7 +48,7 @@ export default async function EvalPage() {
             ].map(([k, v, target]) => (
               <div key={k} className="card">
                 <p className="text-sm font-semibold text-muted">{t(k)}</p>
-                <p className="text-4xl font-extrabold font-mono">{v}</p>
+                <p className="text-4xl font-bold font-mono">{v}</p>
                 <p className="text-sm">
                   {t("eval.target")}: <span className="font-mono">{target}</span>
                 </p>

@@ -19,13 +19,13 @@ export default async function ReviewPage({ searchParams }: { searchParams: Promi
   const sop = selected ? await getSop(selected.sop_id, selected.sop_version) : null;
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-3xl font-extrabold">{t("review.title")}</h1>
-      {role !== "supervisor" && <p className="card border-l-8 !border-l-amber font-semibold">{t("review.need_supervisor")}</p>}
+      <h1 className="text-3xl font-bold">{t("review.title")}</h1>
+      {role !== "supervisor" && <p className="card font-semibold">{t("review.need_supervisor")}</p>}
       {all.length === 0 && <p className="text-muted">{t("review.none")}</p>}
       <ul className="flex flex-wrap gap-2">
         {all.slice(0, 20).map((a) => (
           <li key={a.id}>
-            <Link href={`/review?id=${a.id}`} className={`chip !text-sm inline-block ${a.id === selected?.id ? "!bg-amber" : ""}`}>
+            <Link href={`/review?id=${a.id}`} className={`chip !text-sm inline-block !whitespace-normal ${a.id === selected?.id ? "!bg-marker" : ""}`}>
               {a.trainee_name} · {t(`result.${a.result}`)} · {reviews.get(a.id) ? t("review.done") : t("review.pending")}
             </Link>
           </li>

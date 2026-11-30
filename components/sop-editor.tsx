@@ -57,7 +57,7 @@ export function SopEditor({ sop, role }: { sop: Sop; role: Role }) {
         {videoError ? (
           <p className="card text-muted">{t("tutor.video_missing")}</p>
         ) : (
-          <video src={sop.master_video} controls playsInline preload="metadata" className="w-full rounded-xl bg-ink aspect-video" onError={() => setVideoError(true)} />
+          <video src={sop.master_video} controls playsInline preload="metadata" className="w-full rounded-md bg-ink aspect-video border-2 border-ink" onError={() => setVideoError(true)} />
         )}
         {locked ? (
           <p className="text-sm text-ink-2">{t("sop.locked_hint")}</p>
@@ -74,9 +74,9 @@ export function SopEditor({ sop, role }: { sop: Sop; role: Role }) {
       </div>
       <ol className="space-y-3">
         {steps.map((s, i) => (
-          <li key={s.id} className="card space-y-2">
+          <li key={s.id} className="postit space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="font-extrabold text-lg">{i + 1}.</span>
+              <span className="num">{i + 1}</span>
               <span className="chip">{s.id}</span>
               <span className="chip">{ts(s.t_start)}–{ts(s.t_end)}</span>
               <label className="flex items-center gap-1 text-sm font-semibold ml-auto min-h-12">

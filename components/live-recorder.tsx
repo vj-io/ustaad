@@ -128,7 +128,7 @@ export function LiveRecorder({ onDone, disabled }: { onDone: (segments: Segment[
         <ModeBadge mode="browser_speech" />
       </div>
       {error && <p role="alert" className="text-skipped font-bold">{error}</p>}
-      <video ref={preview} muted playsInline className={`w-full rounded-xl bg-ink aspect-video ${recording ? "" : "hidden"}`} />
+      <video ref={preview} muted playsInline className={`w-full rounded-md bg-ink border-2 border-ink aspect-video ${recording ? "" : "hidden"}`} />
       {(recording || lines.length > 0) && (
         <div aria-live="polite">
           <p className="font-semibold">{t("judge.live")}</p>

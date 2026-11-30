@@ -24,7 +24,7 @@ export function AssessRunner({ clips }: { clips: Clip[] }) {
             </option>
           ))}
         </select>
-        {chosen && <video key={clip} src={`/seed/videos/${clip}.mp4`} poster={`/seed/posters/${clip}.jpg`} controls playsInline className="w-full rounded-xl bg-ink aspect-video" />}
+        {chosen && <video key={clip} src={`/seed/videos/${clip}.mp4`} poster={`/seed/posters/${clip}.jpg`} controls playsInline className="w-full rounded-md bg-ink border-2 border-ink aspect-video" />}
         <p className="text-sm text-muted">{t("judge.script_note")}</p>
         <button
           className="btn btn-primary"

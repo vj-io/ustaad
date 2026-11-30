@@ -51,7 +51,7 @@ export function CaptureFlow({ tasks }: { tasks: Task[] }) {
           {videoError || !task ? (
             <p className="card text-muted">{t("tutor.video_missing")}</p>
           ) : (
-            <video key={task.video} src={task.video} controls playsInline preload="metadata" className="w-full rounded-xl bg-ink aspect-video" onError={() => setVideoError(true)} />
+            <video key={task.video} src={task.video} controls playsInline preload="metadata" className="w-full rounded-md bg-ink border-2 border-ink aspect-video" onError={() => setVideoError(true)} />
           )}
           <p className="text-xs text-muted mt-1">{t("capture.seeded_note")}</p>
         </div>
@@ -65,10 +65,10 @@ export function CaptureFlow({ tasks }: { tasks: Task[] }) {
             {steps.slice(0, shown).map((s, i) => (
               <li key={s.id} className="card">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-extrabold">{i + 1}.</span>
+                  <span className="font-bold">{i + 1}.</span>
                   <span className="font-bold">{lang === "hi" ? s.title_hi : s.title_en}</span>
                   <span className="chip">{ts(s.t_start)}–{ts(s.t_end)}</span>
-                  {s.safety_critical && <span className="chip !bg-skipped !text-white">{t("sop.safety")}</span>}
+                  {s.safety_critical && <span className="chip !border-skipped !border-2 font-bold">⚠ {t("sop.safety")}</span>}
                 </div>
                 <p className="text-sm text-ink-2 mt-1">“{s.quote}”</p>
               </li>

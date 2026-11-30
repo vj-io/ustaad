@@ -13,5 +13,4 @@ export async function requireRole(allowed: Role[]) {
   return allowed.includes(role) ? null : apiError(403, "forbidden", `Requires role: ${allowed.join(" or ")}`);
 }
 
-export const SUPERVISOR_NAME = "Demo supervisor (synthetic)";
-export const DEMO_ORG = "Malwa Auto Components, Pithampur (synthetic)";
+export { SUPERVISOR_NAME, DEMO_ORG } from "./demo";

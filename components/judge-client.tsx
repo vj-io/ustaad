@@ -5,6 +5,8 @@ import { setCookie } from "./header";
 import { ResultsView, feedbackLines, speak } from "./results-view";
 import { LiveRecorder } from "./live-recorder";
 import { ConsentGate } from "./consent-gate";
+import { CredentialCard } from "./credential-card";
+import { CameraIcon } from "./icons";
 import { missedPhrase, type Sop } from "@/lib/sops";
 import type { Assessment } from "@/lib/data";
 import type { Segment } from "@/lib/schemas";
@@ -74,64 +76,81 @@ export function JudgeClient({ sop }: { sop: Sop }) {
   const lines = a ? feedbackLines(a, sop.steps, t, missed) : [];
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <button className="btn btn-primary text-lg" disabled={busy} onClick={() => grade("trainee_caliper_skip_1")} data-testid="fallback">
-          ▶ {t("judge.fallback")}
-        </button>
-        {a && a.result !== "pass" && (
-          <button className="btn text-lg" disabled={busy} onClick={() => grade("trainee_caliper_correct_1")} data-testid="retry">
-            ↻ {t("judge.retry")}
+    <div className="flex flex-col gap-6">
+      <div className="card flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button className="btn btn-primary text-xl !min-h-14" disabled={busy} onClick={() => grade("trainee_caliper_skip_1")} data-testid="fallback">
+            ▶ {t("judge.fallback")}
           </button>
-        )}
-        {started && (
-          <span className="chip text-base" data-testid="elapsed">
-            {t("judge.elapsed")} {elapsed.toFixed(1)} s
-          </span>
-        )}
+          {a && a.result !== "pass" && (
+            <button className="btn text-xl !min-h-14" disabled={busy} onClick={() => grade("trainee_caliper_correct_1")} data-testid="retry">
+              ↻ {t("judge.retry")}
+            </button>
+          )}
+          {started && (
+            <span className="chip !text-base ml-auto" data-testid="elapsed">
+              ⏱ {t("judge.elapsed")} {elapsed.toFixed(1)} s
+            </span>
+          )}
+        </div>
+        <p className="text-sm text-muted">{t("judge.script_note")}</p>
+        <details>
+          <summary className="hand font-bold cursor-pointer min-h-12 flex items-center gap-2">
+            <CameraIcon className="w-7 h-7" /> {t("judge.live_title")}
+          </summary>
+          <ConsentGate scope="judge_recording">
+            <LiveRecorder disabled={busy} onDone={(segs, url) => grade(null, segs, url)} />
+          </ConsentGate>
+        </details>
       </div>
-      <p className="text-sm text-muted">{t("judge.script_note")}</p>
-      <details className="card">
-        <summary className="font-bold cursor-pointer min-h-12 flex items-center">{t("judge.live_title")}</summary>
-        <ConsentGate scope="judge_recording">
-          <LiveRecorder disabled={busy} onDone={(segs, url) => grade(null, segs, url)} />
-        </ConsentGate>
-      </details>
-      {busy && <p className="text-xl font-bold" role="status">{t("judge.grading")}</p>}
+      {busy && <p className="hand text-2xl font-bold" role="status">{t("judge.grading")}</p>}
       {error && <p className="text-skipped font-bold" role="alert">{error}</p>}
+      {!a && !busy && (
+        <div className="grid gap-6 lg:grid-cols-2 items-start">
+          <div className="card !p-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/seed/posters/trainee_caliper_skip_1.jpg" alt={t("judge.poster_alt")} className="w-full rounded-md aspect-video object-cover bg-ink" />
+          </div>
+          <ol className="ruled card">
+            {sop.steps.map((s, i) => (
+              <li key={s.id} className="flex items-center gap-2 last:border-b-0">
+                <span className="num">{i + 1}</span>
+                <span>{lang === "hi" ? s.title_hi : s.title_en}</span>
+                {s.safety_critical && <span className="chip !border-skipped !border-2 font-bold ml-auto">⚠ {t("step.critical")}</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       {a && (
-        <>
+        <ResultsView a={a} steps={sop.steps} big>
           {lines.length > 0 && (
-            <div className="card border-l-8 !border-l-amber text-2xl font-extrabold" data-testid="feedback">
+            <div className="postit hand text-2xl font-bold" data-testid="feedback">
               {lines.map((l) => (
                 <p key={l}>🔊 {l}</p>
               ))}
             </div>
           )}
-          <ResultsView a={a} steps={sop.steps} big />
           {a.result === "pass" && !cred && (
-            <button className="btn btn-primary text-xl" disabled={busy} onClick={confirmAndIssue} data-testid="confirm">
+            <button className="btn btn-primary text-2xl !min-h-16" disabled={busy} onClick={confirmAndIssue} data-testid="confirm">
               ✓ {t("judge.confirm")}
             </button>
           )}
-        </>
-      )}
-      {cred && (
-        <div className="card flex flex-wrap items-center gap-4" data-testid="credential">
-          <div className="w-56 h-56 shrink-0" dangerouslySetInnerHTML={{ __html: cred.qr_svg }} />
-          <div className="flex flex-col gap-2">
-            <strong className="text-2xl text-observed">{t("judge.issued")}</strong>
-            <p className="text-sm">{t("cred.disclaimer")}</p>
-            <div className="flex flex-wrap gap-2">
-              <a className="btn btn-primary" href={`/verify/${cred.id}?t=${cred.jwt}`} data-testid="verify-link">
-                {t("judge.open_verify")}
-              </a>
-              <a className="btn" href={`/credential/${cred.id}`}>
-                {t("cred.title")}
-              </a>
+          {cred && (
+            <div className="flex flex-col gap-3" data-testid="credential">
+              <p className="hand text-3xl font-bold"><span className="swash">{t("judge.issued")}</span></p>
+              <CredentialCard id={cred.id} name={a.trainee_name} task={lang === "hi" ? a.task_name_hi : a.task_name_en} sopVersion={a.sop_version} date={new Date().toISOString().slice(0, 10)} qrSvg={cred.qr_svg} />
+              <div className="flex flex-wrap gap-2">
+                <a className="btn btn-primary" href={`/verify/${cred.id}?t=${cred.jwt}`} data-testid="verify-link">
+                  {t("judge.open_verify")}
+                </a>
+                <a className="btn" href={`/credential/${cred.id}`}>
+                  {t("cred.title")}
+                </a>
+              </div>
             </div>
-          </div>
-        </div>
+          )}
+        </ResultsView>
       )}
     </div>
   );

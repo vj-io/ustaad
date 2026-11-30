@@ -9,8 +9,8 @@ export default async function ClusterPage() {
   const cells = heatmap();
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-extrabold">{t("cluster.title")}</h1>
-      <p className="inline-block bg-ink text-amber font-extrabold text-xl px-3 py-1 rounded-lg">{t("common.synthetic")}</p>
+      <h1 className="text-3xl font-bold">{t("cluster.title")}</h1>
+      <p className="stamp text-2xl !text-ink">{t("common.synthetic")}</p>
       <p className="text-ink-2">{t("cluster.sub")}</p>
       <div className="card overflow-x-auto">
         <table className="w-full text-sm">
@@ -35,7 +35,8 @@ export default async function ClusterPage() {
                   const b = BUCKETS[Math.min(4, Math.floor(c.pass_rate * 5))];
                   return (
                     <td key={s.id} className="p-1">
-                      <div className={`${b} text-white rounded-lg p-2 text-center min-h-12`}>
+                      <div className="border-2 border-ink rounded-md p-2 text-center min-h-12 bg-card">
+                        <span className={`${b} marker-bar block h-2.5 mb-1`} aria-hidden="true" />
                         <span className="font-mono font-bold text-lg">{Math.round(c.pass_rate * 100)}%</span>
                         <br />
                         <span className="font-mono text-xs">n={c.n}</span>

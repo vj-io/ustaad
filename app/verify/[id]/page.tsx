@@ -3,7 +3,7 @@ import { getT } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
-const BANNER = { valid: "bg-valid", revoked: "bg-revoked", tampered: "bg-tampered", not_found: "bg-cannot_tell" } as const;
+const STAMP = { valid: "text-valid", revoked: "text-ink", tampered: "text-tampered", not_found: "text-cannot_tell" } as const;
 
 export default async function VerifyPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
   const { id } = await params;
@@ -25,12 +25,14 @@ export default async function VerifyPage({ params, searchParams }: { params: Pro
     : [];
   return (
     <div className="flex flex-col gap-4 max-w-2xl">
-      <h1 className="text-2xl font-extrabold">{t("verify.title")}</h1>
-      <div className={`${BANNER[r.status]} text-white rounded-2xl p-6 text-4xl font-extrabold`} data-testid="verify-status" data-status={r.status}>
-        {t(`verify.${r.status}`)}
+      <h1 className="text-3xl font-bold"><span className="swash">{t("verify.title")}</span></h1>
+      <div className="card flex items-center justify-center py-8">
+        <strong className={`stamp text-5xl ${STAMP[r.status]}`} style={{ "--stamp": `var(--color-${r.status === "not_found" ? "cannot_tell" : r.status})` } as React.CSSProperties} data-testid="verify-status" data-status={r.status}>
+          {t(`verify.${r.status}`)}
+        </strong>
       </div>
       {r.revoked_at && <p className="chip self-start">revoked_at {r.revoked_at}</p>}
-      <p className="card font-semibold border-l-8 !border-l-amber">{t("cred.disclaimer")}</p>
+      <p className="postit font-semibold">{t("cred.disclaimer")}</p>
       {rows.length > 0 && (
         <dl className="card grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
           {rows.map(([k, v]) => (
