@@ -147,5 +147,7 @@
   "capture.task_name": "काम का नाम",
   "capture.task_name_ph": "जैसे: माइक्रोमीटर से रीडिंग",
   "capture.narration_draft": "नैरेशन ड्राफ्ट — मंज़ूरी से पहले संपादित करें",
-  "capture.open_editor": "SOP एडिटर में खोलें"
+  "capture.open_editor": "SOP एडिटर में खोलें",
+  "nav.demo": "डेमो",
+  "landing.cta_demo": "जज मोड: 2 मिनट में पूरी कहानी"
 }

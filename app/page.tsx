@@ -67,8 +67,11 @@ export default async function Landing() {
         </ol>
       </section>
 
-      <section className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-        <Link href="/judge" className="btn btn-primary text-2xl !min-h-16 !px-8">
+      <section className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4">
+        <Link href="/demo" className="btn btn-primary text-2xl !min-h-16 !px-8">
+          {t("landing.cta_demo")} →
+        </Link>
+        <Link href="/judge" className="btn text-xl !min-h-14">
           {t("landing.cta")} →
         </Link>
         <p className="hand text-lg text-muted">{t("landing.cta_note")}</p>
