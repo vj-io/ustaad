@@ -142,5 +142,10 @@
   "hero.proof": "प्रमाण",
   "capsule.title": "2036 कैप्सूल के लिए संदेश",
   "capsule.body": "एक उस्ताद की रिकॉर्ड की हुई जानकारी, जो 2036 में भी लोगों को सिखा रही होगी।",
-  "cred.passport": "कौशल पासपोर्ट"
+  "cred.passport": "कौशल पासपोर्ट",
+  "capture.new_title": "नया काम रिकॉर्ड करें (बिना AI चाबी)",
+  "capture.task_name": "काम का नाम",
+  "capture.task_name_ph": "जैसे: माइक्रोमीटर से रीडिंग",
+  "capture.narration_draft": "नैरेशन ड्राफ्ट — मंज़ूरी से पहले संपादित करें",
+  "capture.open_editor": "SOP एडिटर में खोलें"
 }

@@ -28,10 +28,10 @@ function recognitionCtor(): RecognitionCtor | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-const CAP_S = 30;
 
 /** Webcam + mic attempt with live hi-IN speech recognition; segments carry recording-relative timestamps. */
-export function LiveRecorder({ onDone, disabled }: { onDone: (segments: Segment[], videoUrl: string | null) => void; disabled: boolean }) {
+export function LiveRecorder({ onDone, disabled, capSeconds = 30 }: { onDone: (segments: Segment[], videoUrl: string | null) => void; disabled: boolean; capSeconds?: number }) {
+  const CAP_S = capSeconds;
   const { t } = useT();
   const preview = useRef<HTMLVideoElement>(null);
   const stopRef = useRef<() => void>(() => undefined);

@@ -142,5 +142,10 @@
   "hero.proof": "Proof",
   "capsule.title": "Message for the 2036 Capsule",
   "capsule.body": "A recording of a master's know-how that will still be teaching people in 2036.",
-  "cred.passport": "Skill passport"
+  "cred.passport": "Skill passport",
+  "capture.new_title": "Record a new task (no AI key)",
+  "capture.task_name": "Task name",
+  "capture.task_name_ph": "e.g. Micrometer reading",
+  "capture.narration_draft": "Narration draft — edit before approving",
+  "capture.open_editor": "Open in SOP editor"
 }
