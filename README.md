@@ -10,7 +10,8 @@ BUILD 2036 (official hackathon of the 11th TiE Global Summit, Indore) · **Front
 | | |
 |---|---|
 | Live demo | **https://ustaad-fo42.onrender.com** (no login; free hosting sleeps after 15 min idle, first load can take ~50 s) |
-| Try in 45 s | https://ustaad-fo42.onrender.com/judge |
+| Judge Mode (guided 2-minute story on the live app) | https://ustaad-fo42.onrender.com/demo |
+| Try it yourself in 45 s | https://ustaad-fo42.onrender.com/judge |
 | Demo video | DEMO_VIDEO_URL |
 | Deck (15 slides, official template) | [`docs/Ustaad_BUILD2036_Deck.pdf`](docs/Ustaad_BUILD2036_Deck.pdf) |
 | Impact case | [`docs/IMPACT_CASE.md`](docs/IMPACT_CASE.md) |
@@ -33,9 +34,13 @@ More sources: [`docs/IMPACT_CASE.md`](docs/IMPACT_CASE.md).
 
 The examiner is not a fixed checklist: it is the factory's own best worker. Every approved recording becomes the test.
 
+## Judge Mode (2 minutes, no clicking needed)
+
+`/demo` plays the whole loop as a guided story in 6 chapters, every one driven by the real APIs: the master's video with steps appearing as he says them → the approved v1 stamp → the tutor answering "ज़ीरो एरर कैसे देखें?" aloud with the master's clip → the Judge Test FAIL (step 2 skipped) → retry PASS → supervisor confirms → credential QR → verify VALID, then one character tampered → TAMPERED. Play/pause, previous/next, or skip straight to the Judge Test.
+
 ## Judge Test (45 seconds)
 
-Open `/judge` → **play the fallback clip**: a synthetic trainee skips the zero-error check. Step 2's bar turns red, the result is **FAIL**, and Ustaad says "चरण 2 छूट गया — ज़ीरो एरर नहीं जाँचा". → **Retry with the correct clip** → **PASS** → **Confirm as demo supervisor** → credential with QR → verify page says **Valid**. Edit one character of the token in the verify link and it says **Tampered**.
+Open `/judge` → **play the fallback clip**: a synthetic trainee skips the zero-error check. Step 2's bar turns red, the result is **FAIL**, and Ustaad says "चरण 2 छूट गया — ज़ीरो एरर नहीं जाँचा". → **Retry with the correct clip** → **PASS** → **Confirm as demo supervisor** → credential with QR → verify page says **Valid**. Change a character in the middle of the token (the `t=` value in the "open verify page" link) and it says **Tampered**.
 
 ## Architecture
 
@@ -45,7 +50,7 @@ Open `/judge` → **play the fallback clip**: a synthetic trainee skips the zero
 - **AI gateway:** `lib/models.ts` is the only path to any model: timeout, one retry, ₹ cost log, daily budget cap (`DAILY_AI_BUDGET_INR`).
 - **Assessment today (no API key needed):** the *narration check* (`lib/narration.ts`) matches the spoken step cues of an attempt to the master's steps, with timestamps. Live attempts use the browser's Hindi speech recognition (Web Speech API, `hi-IN`); spoken feedback uses `speechSynthesis`.
 - **Video model path:** Gemini video understanding (Files API upload + structured JSON output) is implemented in the gateway and unit-tested with a stubbed `fetch`, but **not live-tested and not yet wired into the assessment route** (no key during the hackathon). Sarvam STT/TTS endpoints are verified in docs, not implemented.
-- **Credentials:** `jose`, EdDSA (Ed25519), JWT-VC 2.0, issuer `did:web` served at `/.well-known/did.json`. The QR link carries the token, so verification works even without the database.
+- **Credentials:** `jose`, EdDSA (Ed25519), JWT-VC 2.0, issuer `did:web` served at `/.well-known/did.json`. The QR encodes the short `/verify/<id>` link; the "open verify page" link and `?format=json&t=` also carry the signed token, so the check works even without the database.
 - **Storage:** append-only object store (`lib/store.ts`): Postgres in production, filesystem locally. Every key is written once, so approvals, audit events and consents can't be edited.
 - **Hosting:** Render web service + Render Postgres (free tiers).
 
