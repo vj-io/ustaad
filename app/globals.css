@@ -200,6 +200,10 @@ button:focus-visible {
   background: var(--color-marker);
 }
 
+/* Own compositor layer so the draw-on repaints only the sketch, not the dotted page background. */
+.draw {
+  will-change: transform;
+}
 .draw path,
 .draw line {
   stroke-dasharray: 1;

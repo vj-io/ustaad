@@ -6,9 +6,9 @@ import { getRole } from "@/lib/role";
 import { I18nProvider } from "@/components/i18n-client";
 import { Header } from "@/components/header";
 
-const mukta = Mukta({ variable: "--font-mukta", subsets: ["devanagari", "latin"], weight: ["400", "600", "800"] });
+const mukta = Mukta({ variable: "--font-mukta", subsets: ["devanagari", "latin"], weight: ["400", "700"] });
 const kalam = Kalam({ variable: "--font-kalam", subsets: ["devanagari", "latin"], weight: ["400", "700"] });
-const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "600"] });
+const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400"], preload: false });
 
 export const metadata: Metadata = {
   title: "Ustaad — उस्ताद",
