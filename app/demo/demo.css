@@ -1,0 +1,93 @@
+/* Judge Mode stage. Colours only via design tokens from app/globals.css. */
+.demo-stage {
+  background-color: var(--color-paper);
+  background-image: radial-gradient(circle, var(--color-line) 1.3px, transparent 1.4px);
+  background-size: 22px 22px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--rough);
+  box-shadow: 4px 4px 0 var(--color-shade);
+}
+
+/* The one yellow marker thread: progress bar that the chapter dots sit on. */
+.demo-thread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 8px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(90deg, var(--color-shade) 0 8px, transparent 8px 14px);
+  border-radius: 999px;
+}
+.demo-thread > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--color-marker);
+  border-radius: 40% 60% 55% 45% / 60% 40% 60% 40%;
+  transition: width 0.6s ease;
+}
+.demo-dot {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 50% 45% 52% 48% / 48% 52% 45% 50%;
+  background: var(--color-card);
+  font-family: var(--font-hand);
+  font-weight: 700;
+}
+.demo-dot[aria-current="step"] {
+  background: var(--color-marker);
+  transform: scale(1.15);
+}
+
+.demo-pop {
+  animation: demo-pop 0.35s ease-out both;
+}
+@keyframes demo-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.85) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.demo-stamp {
+  animation: demo-stamp 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+@keyframes demo-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.6) rotate(-16deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-4deg);
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.demo-caret::after {
+  content: "▍";
+  animation: demo-blink 1s steps(1) infinite;
+}
+@keyframes demo-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-pop,
+  .demo-stamp,
+  .demo-caret::after {
+    animation: none;
+  }
+  .demo-thread > span {
+    transition: none;
+  }
+}
