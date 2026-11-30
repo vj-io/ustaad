@@ -6,6 +6,8 @@
   border: 2px solid var(--color-ink);
   border-radius: var(--rough);
   box-shadow: 4px 4px 0 var(--color-shade);
+  /* Stamps land from 2.6x scale; keep that entrance from widening the page on phones. */
+  overflow-x: clip;
 }
 
 /* The one yellow marker thread: progress bar that the chapter dots sit on. */

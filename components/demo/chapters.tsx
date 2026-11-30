@@ -89,11 +89,16 @@ function useSyncedVideo(ref: React.RefObject<HTMLVideoElement | null>, playing: 
   return { events, reveal: started && !ended ? time : Infinity, started, ended };
 }
 
-export function CaptureChapter({ tr, playing, onDone, sop }: ChapterProps) {
+export function CaptureChapter({ tr, playing, reduced, onDone, sop }: ChapterProps) {
   const [muted, setMuted] = useState(true);
   const ref = useRef<HTMLVideoElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const vid = useSyncedVideo(ref, playing, muted ? FAST_RATE : 1, muted);
   const shown = sop.steps.filter((s) => s.t_start <= vid.reveal);
+  // Keep the newest sticky note in view inside the (desktop) scrolling list; never scrolls the page.
+  useEffect(() => {
+    if (vid.started) list.current?.scrollTo({ top: list.current.scrollHeight, behavior: reduced ? "auto" : "smooth" });
+  }, [shown.length, vid.started, reduced]);
   return (
     <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
       <div className="flex flex-col gap-2">
@@ -120,7 +125,7 @@ export function CaptureChapter({ tr, playing, onDone, sop }: ChapterProps) {
         </div>
         <p className="text-sm text-muted">{tr.t("ch1.label")}</p>
       </div>
-      <ol className="flex flex-col gap-3 md:max-h-[30rem] md:overflow-y-auto p-1" aria-label={tr.t("ch1.name")}>
+      <ol ref={list} className="flex flex-col gap-3 md:max-h-[30rem] md:overflow-y-auto p-1" aria-label={tr.t("ch1.name")}>
         {shown.map((s, i) => (
           <li key={s.id} className="postit demo-pop flex flex-col gap-1" data-testid={`card-${s.id}`}>
             <div className="flex items-center gap-2">
