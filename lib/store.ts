@@ -1,17 +1,28 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { get as blobGet, list as blobList, put as blobPut } from "@vercel/blob";
+import postgres from "postgres";
 
 /**
  * Append-only object store. Every key is written once; a second write to the same key throws
- * StoreConflict. Filesystem (.data/) when BLOB_READ_WRITE_TOKEN is unset, Vercel Blob (private) when set.
+ * StoreConflict. Filesystem (.data/) when DATABASE_URL is unset, Postgres (one `records` table) when set.
  */
 export class StoreConflict extends Error {}
 
 const KEY = /^[a-z]+(\/[A-Za-z0-9._-]+)+$/;
 
-export function storageKind(): "blob" | "filesystem" {
-  return process.env.BLOB_READ_WRITE_TOKEN ? "blob" : "filesystem";
+export function storageKind(): "postgres" | "filesystem" {
+  return process.env.DATABASE_URL ? "postgres" : "filesystem";
+}
+
+let db: { sql: postgres.Sql; ready: Promise<unknown> } | null = null;
+
+function pg() {
+  if (!db) {
+    const sql = postgres(process.env.DATABASE_URL!, { ssl: "prefer", max: 3, idle_timeout: 20, onnotice: () => undefined });
+    const ready = sql`CREATE TABLE IF NOT EXISTS records (key text PRIMARY KEY, value jsonb NOT NULL, created_at timestamptz NOT NULL DEFAULT now())`;
+    db = { sql, ready };
+  }
+  return db;
 }
 
 function root(): string {
@@ -25,13 +36,11 @@ function checkKey(key: string) {
 export async function putOnce(key: string, value: unknown): Promise<void> {
   checkKey(key);
   const body = JSON.stringify(value);
-  if (storageKind() === "blob") {
-    try {
-      await blobPut(`${key}.json`, body, { access: "private", addRandomSuffix: false, allowOverwrite: false, contentType: "application/json" });
-    } catch (e) {
-      if (e instanceof Error && /already exists/i.test(e.message)) throw new StoreConflict(key);
-      throw e;
-    }
+  if (storageKind() === "postgres") {
+    const { sql, ready } = pg();
+    await ready;
+    const res = await sql`INSERT INTO records (key, value) VALUES (${key}, ${body}::jsonb) ON CONFLICT (key) DO NOTHING`;
+    if (res.count === 0) throw new StoreConflict(key);
     return;
   }
   const file = path.join(/*turbopackIgnore: true*/ root(), `${key}.json`);
@@ -46,10 +55,11 @@ export async function putOnce(key: string, value: unknown): Promise<void> {
 
 export async function getJson<T>(key: string): Promise<T | null> {
   checkKey(key);
-  if (storageKind() === "blob") {
-    const res = await blobGet(`${key}.json`, { access: "private", useCache: false });
-    if (!res || !res.stream) return null;
-    return JSON.parse(await new Response(res.stream).text()) as T;
+  if (storageKind() === "postgres") {
+    const { sql, ready } = pg();
+    await ready;
+    const rows = await sql<{ value: T }[]>`SELECT value FROM records WHERE key = ${key}`;
+    return rows[0]?.value ?? null;
   }
   try {
     return JSON.parse(await fs.readFile(path.join(/*turbopackIgnore: true*/ root(), `${key}.json`), "utf8")) as T;
@@ -61,15 +71,11 @@ export async function getJson<T>(key: string): Promise<T | null> {
 
 /** Keys (without .json) under a prefix such as "assessments/". */
 export async function listKeys(prefix: string): Promise<string[]> {
-  if (storageKind() === "blob") {
-    const keys: string[] = [];
-    let cursor: string | undefined;
-    do {
-      const page = await blobList({ prefix, cursor, limit: 1000 });
-      keys.push(...page.blobs.map((b) => b.pathname.replace(/\.json$/, "")));
-      cursor = page.hasMore ? page.cursor : undefined;
-    } while (cursor);
-    return keys.sort();
+  if (storageKind() === "postgres") {
+    const { sql, ready } = pg();
+    await ready;
+    const rows = await sql<{ key: string }[]>`SELECT key FROM records WHERE starts_with(key, ${prefix}) ORDER BY key`;
+    return rows.map((r) => r.key);
   }
   const dir = path.join(/*turbopackIgnore: true*/ root(), prefix);
   const out: string[] = [];
@@ -91,6 +97,12 @@ export async function listKeys(prefix: string): Promise<string[]> {
 }
 
 export async function listJson<T>(prefix: string): Promise<T[]> {
+  if (storageKind() === "postgres") {
+    const { sql, ready } = pg();
+    await ready;
+    const rows = await sql<{ value: T }[]>`SELECT value FROM records WHERE starts_with(key, ${prefix}) ORDER BY key`;
+    return rows.map((r) => r.value);
+  }
   const keys = await listKeys(prefix);
   const values = await Promise.all(keys.map((k) => getJson<T>(k)));
   return values.filter((v) => v !== null) as T[];

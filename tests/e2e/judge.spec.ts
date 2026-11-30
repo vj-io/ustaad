@@ -27,15 +27,15 @@ test("judge fallback -> FAIL (s2 skipped) -> retry -> PASS -> confirm -> credent
   await page.getByTestId("confirm").click();
   await expect(page.getByTestId("credential")).toBeVisible();
   const href = await page.getByTestId("verify-link").getAttribute("href");
-  expect(href).toMatch(/^\/verify\/[a-z0-9]+$/);
+  expect(href).toMatch(/^\/verify\/[a-z0-9]+\?t=ey[\w.-]+$/);
   expect(Date.now() - started).toBeLessThan(45_000);
 
   await page.goto(href!);
   await expect(page.getByTestId("verify-status")).toHaveAttribute("data-status", "valid");
 
-  const json = await (await page.request.get(`${href}?format=json`)).json();
+  const json = await (await page.request.get(`${href}&format=json`)).json();
   expect(json.status).toBe("valid");
-  const id = href!.split("/").pop()!;
+  const id = href!.split("/").pop()!.split("?")[0];
   const cred = await (await page.request.get(`/api/verify/${id}`)).json();
   expect(cred.claims.jti).toBe(id);
 
@@ -50,6 +50,6 @@ test("judge fallback -> FAIL (s2 skipped) -> retry -> PASS -> confirm -> credent
   const body = JSON.parse(Buffer.from(p, "base64url").toString());
   body.vc.credentialSubject.score = 0.1;
   const forged = [h, Buffer.from(JSON.stringify(body)).toString("base64url"), s].join(".");
-  await page.goto(`/verify/${id}?jwt=${forged}`);
+  await page.goto(`/verify/${id}?t=${forged}`);
   await expect(page.getByTestId("verify-status")).toHaveAttribute("data-status", "tampered");
 });

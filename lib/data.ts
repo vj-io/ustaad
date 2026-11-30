@@ -222,6 +222,7 @@ export async function revokeCredential(id: string, reason: string) {
   return { revoked_at };
 }
 
+/** Verifies the presented token (from the QR) statelessly, or the stored one; revocation is looked up by id. */
 export async function verifyById(id: string, presentedJwt?: string): Promise<{ status: VerifyStatus | "not_found"; claims: Record<string, unknown> | null; revoked_at: string | null }> {
   const rec = await getCredential(id);
   if (!rec && !presentedJwt) return { status: "not_found", claims: null, revoked_at: null };

@@ -15,7 +15,7 @@ export default async function CredentialPage({ params }: { params: Promise<{ id:
   if (!rec) notFound();
   const h = await headers();
   const origin = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
-  const qr = await QRCode.toString(`${origin}/verify/${id}`, { type: "svg", margin: 1 });
+  const qr = await QRCode.toString(`${origin}/verify/${id}?t=${rec.jwt}`, { type: "svg", margin: 1 });
   const status = await verifyById(id);
   return (
     <div className="flex flex-col gap-4 max-w-2xl">
@@ -39,7 +39,7 @@ export default async function CredentialPage({ params }: { params: Promise<{ id:
             <dt className="text-muted">ID</dt>
             <dd className="font-mono break-all">{rec.id}</dd>
           </dl>
-          <figure className="w-32 sm:w-40 shrink-0 text-center">
+          <figure className="w-40 sm:w-56 shrink-0 text-center">
             <div dangerouslySetInnerHTML={{ __html: qr }} />
             <figcaption className="text-xs">{t("cred.scan")}</figcaption>
           </figure>
@@ -48,7 +48,7 @@ export default async function CredentialPage({ params }: { params: Promise<{ id:
       </article>
       <p className="chip self-start" data-status={status.status}>{t(`verify.${status.status}`)}</p>
       <div className="flex flex-wrap gap-2">
-        <a className="btn btn-primary" href={`/verify/${id}`}>{t("judge.open_verify")}</a>
+        <a className="btn btn-primary" href={`/verify/${id}?t=${rec.jwt}`}>{t("judge.open_verify")}</a>
         <a className="btn" href={`data:application/jwt;charset=utf-8,${encodeURIComponent(rec.jwt)}`} download={`ustaad-credential-${id}.jwt`}>{t("cred.download")}</a>
         {status.status === "valid" && <RevokeButton id={id} />}
       </div>

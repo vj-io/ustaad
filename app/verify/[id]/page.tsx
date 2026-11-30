@@ -5,11 +5,11 @@ export const dynamic = "force-dynamic";
 
 const BANNER = { valid: "bg-valid", revoked: "bg-revoked", tampered: "bg-tampered", not_found: "bg-cannot_tell" } as const;
 
-export default async function VerifyPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ jwt?: string }> }) {
+export default async function VerifyPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ t?: string }> }) {
   const { id } = await params;
-  const { jwt } = await searchParams;
+  const { t: token } = await searchParams;
   const { t } = await getT();
-  const r = await verifyById(id, jwt);
+  const r = await verifyById(id, token);
   const subject = (r.claims?.vc as { credentialSubject?: Record<string, string | number> } | undefined)?.credentialSubject;
   const rows: [string, string | number | undefined][] = subject
     ? [
@@ -41,7 +41,7 @@ export default async function VerifyPage({ params, searchParams }: { params: Pro
           ))}
         </dl>
       )}
-      <a className="btn self-start" href={`/verify/${id}?format=json`}>
+      <a className="btn self-start" href={`/verify/${id}?format=json${token ? `&t=${token}` : ""}`}>
         {t("verify.json")}
       </a>
     </div>

@@ -7,7 +7,7 @@ import { handle } from "@/lib/route";
 export async function GET(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
-    const r = await verifyById(id, req.nextUrl.searchParams.get("jwt") ?? undefined);
+    const r = await verifyById(id, req.nextUrl.searchParams.get("t") ?? undefined);
     return NextResponse.json({ ...r, disclaimer: DISCLAIMER }, { status: r.status === "not_found" ? 404 : 200 });
   } catch (e) {
     return handle(e);

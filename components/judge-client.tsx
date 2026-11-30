@@ -108,12 +108,12 @@ export function JudgeClient({ sop }: { sop: Sop }) {
       )}
       {cred && (
         <div className="card flex flex-wrap items-center gap-4" data-testid="credential">
-          <div className="w-40 h-40 shrink-0" dangerouslySetInnerHTML={{ __html: cred.qr_svg }} />
+          <div className="w-56 h-56 shrink-0" dangerouslySetInnerHTML={{ __html: cred.qr_svg }} />
           <div className="flex flex-col gap-2">
             <strong className="text-2xl text-observed">{t("judge.issued")}</strong>
             <p className="text-sm">{t("cred.disclaimer")}</p>
             <div className="flex flex-wrap gap-2">
-              <a className="btn btn-primary" href={`/verify/${cred.id}`} data-testid="verify-link">
+              <a className="btn btn-primary" href={`/verify/${cred.id}?t=${cred.jwt}`} data-testid="verify-link">
                 {t("judge.open_verify")}
               </a>
               <a className="btn" href={`/credential/${cred.id}`}>
