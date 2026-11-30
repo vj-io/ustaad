@@ -34,7 +34,9 @@ export async function generateVcKey(): Promise<JWK> {
 
 export function keysFromEnv(): VcKeys {
   const raw = process.env.VC_PRIVATE_JWK;
-  const issuer = process.env.VC_ISSUER_DID;
+  // On Render the did:web issuer must match the serving host, which Render provides; elsewhere use VC_ISSUER_DID.
+  const host = process.env.RENDER_EXTERNAL_HOSTNAME;
+  const issuer = host ? `did:web:${host}` : process.env.VC_ISSUER_DID;
   if (!raw || !issuer) throw new Error("VC_PRIVATE_JWK and VC_ISSUER_DID must be set (pnpm vc:keygen)");
   // Accepts the JWK as JSON or base64-encoded JSON (some env tooling splits values on commas).
   const json = raw.trim().startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8");
